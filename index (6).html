@@ -138,15 +138,21 @@ header #askai{color:var(--accent)}header #askai svg{margin:0}.aitag{font-size:11
 .churchmap{height:260px;border-radius:14px;overflow:hidden;border:1px solid var(--line);margin:8px 0;position:relative;z-index:0}.churchmap p{padding:12px}.tick{color:var(--accent);font-weight:800}.findchurch{margin-bottom:8px}#churches label{display:block;margin:8px 0}#churches label input{width:auto;margin-right:6px}
 #welcome{position:absolute;inset:0;z-index:20;background:var(--bg);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:32px 28px;gap:22px}#welcome .wlogo{font-size:42px;letter-spacing:-1.6px;animation:up .6s ease}.wverse{font:20px/1.6 Georgia,serif;margin:0;max-width:300px;animation:up .9s ease}.wverse small{display:block;margin-top:8px;font:13px sans-serif;color:var(--sub)}#wbtns{width:100%;max-width:300px;display:flex;flex-direction:column;gap:10px;margin-top:20px}#app #wbtns button{padding:13px;font-weight:600}#app #wbtns .link{padding:6px}summary{cursor:pointer;font-weight:600}details.card label{display:block;margin:8px 0}details.card label input{width:auto;margin-right:6px}
 @media(prefers-reduced-motion:reduce){#welcome *{animation:none!important}}
+.cal{text-align:center}.calhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}#app .calhead button{font-size:26px;padding:4px 16px}
+.calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-bottom:6px}
+#app .calgrid .day{position:relative;height:40px;padding:0;margin:0;border:0;border-radius:10px;background:none;color:inherit;font:inherit}
+#app .calgrid .day.today{font-weight:800;color:var(--accent)}#app .calgrid .day.sel{background:var(--accent);color:#fff}
+.calgrid .day.busy::after{content:"";position:absolute;left:50%;bottom:4px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--accent)}.calgrid .day.sel::after{background:#fff}
+#mroom #mcode{display:flex;flex-direction:column;align-items:center;gap:6px;margin:0 16px 10px;color:var(--ink,inherit)}#mroom #mcode[hidden]{display:none}
 </style>
 <div id="app"><header><b class="mark">Bibligram</b><button id="searchBtn" aria-label="Search people"></button><button id="add" style="display:none"></button><button id="mode" style="display:none"></button><button id="chatBtn" title="Messages" aria-label="Messages"></button><button id="bell" title="Notifications" aria-label="Notifications"></button><button id="askai" title="Ask Dan" aria-label="Ask Dan, your AI guide"></button><button id="gear" title="Settings" aria-label="Settings"></button></header><main><div id="draftbar" hidden><span>Writing a post</span><button id="draftback">Back to post</button></div>
 <h1>BIBLIGRAM</h1><p class="tag">Search any verse, see what the church has said about it.</p><p id="note"></p>
-<section id="read"><div id="rbar"><button id="refBtn" class="pill">John 1</button><button id="trBtn" class="pill">BSB</button><button id="commBtn" class="pill">Commentary</button><span></span><button id="buddy" aria-label="Accountability partner"></button><button id="music" aria-label="Instrumental sound"></button><button id="snd" aria-label="Listen to this chapter"></button></div>
+<div id="soon"></div><section id="read"><div id="rbar"><button id="refBtn" class="pill">John 1</button><button id="trBtn" class="pill">BSB</button><button id="commBtn" class="pill">Commentary</button><span></span><button id="buddy" aria-label="Accountability partner"></button><button id="music" aria-label="Instrumental sound"></button><button id="snd" aria-label="Listen to this chapter"></button></div>
 <div hidden><select id="tr"><option value="BSB">BSB</option><option value="eng_kjv">KJV</option><option value="eng_web">WEB</option><option value="eng_asv">ASV</option></select><select id="bk"></select><input id="ch" type="number" value="1"><button id="go">Read</button></div>
 <h2 id="chead"></h2><div id="text"></div>
 <div id="arrows"><button id="prev" aria-label="Previous chapter">&#8249;</button><button id="next" aria-label="Next chapter">&#8250;</button></div></section>
 <section id="comm"><button id="cback" class="link">&#8249; Back to reading</button><h3>Commentary</h3><input id="q" class="wide" placeholder="Try John 1:1"><div class="row"><select id="who" hidden><option value="matthew-henry">Matthew Henry</option><option value="john-gill">John Gill</option><option value="adam-clarke">Adam Clarke</option><option value="jamieson-fausset-brown">Jamieson-Fausset-Brown</option></select><button class="main" id="find">Search</button></div><div class="tabs" id="tabs"></div><div id="res" class="card">Search a verse to begin.</div></section>
-<section id="growth"><h3>Growth</h3><p class="meta">Sermons and short readings by topic.</p><div id="topics"></div></section>
+<section id="growth"><h3>Grow</h3><p class="meta">Sermons and short readings by topic.</p><div id="topics"></div></section>
 <section id="feed" class="on"><div id="finder" hidden><input id="psearch" class="wide" type="search" placeholder="Search people" aria-label="Search people" autocomplete="off"><div id="found"></div></div><div id="feedtabs" class="tabs ubar"><button id="tFollow" class="on">Following</button><button id="tDisc">Discover</button><button id="tComm">Communities</button></div><div id="posts"></div></section>
 <section id="ai"><button id="aiback" class="link">&#8249; Home</button><h3>Hey, I’m Dan, your AI guide <span class="aitag">AI</span></h3><p class="meta">I can show you around Bibligram and open any verse for you. I follow a written guide, so I can’t answer open questions yet.</p><div id="chips"></div><div id="chat"></div><input id="aiq" class="wide" placeholder="Type your question" maxlength="200"><div class="row"><button id="aisend" class="main">Ask</button><button id="aimic">Talk</button><button id="aiclear" class="link">Clear</button></div></section><section id="partner"></section><section id="share"><div class="top"><button id="sback" class="link">Cancel</button><b>Share a verse</b><button class="main" id="slink">Post</button></div>
 <p id="sref" class="meta"></p>
@@ -165,7 +171,7 @@ header #askai{color:var(--accent)}header #askai svg{margin:0}.aitag{font-size:11
 <section id="notices"></section><section id="groups"></section><section id="churches"></section><section id="smallview"></section><section id="chats"></section><section id="thread"></section><section id="groupview"></section>
 <section id="meet"><h3>Meetings</h3><div class="mtiles"><button id="mk"><i></i>New meeting</button><button id="mjoin"><i></i>Join</button></div>
 <input id="room" class="wide" placeholder="Meeting name (optional)" aria-label="Meeting name" maxlength="40">
-<div id="joinrow" class="sendrow" hidden><input id="jcode" placeholder="Paste the invite link or meeting code" aria-label="Invite link or meeting code"><button id="jgo" class="main">Go</button></div>
+<div id="joinrow" class="sendrow" hidden><input id="jcode" placeholder="Type the meeting code or paste the link" aria-label="Meeting code or link"><button id="jgo" class="main">Go</button></div>
 <div id="upcoming"></div><p class="meta">Small groups have their own room under their Meet tab.</p></section>
 <section id="me">
 <div class="auth" id="signedOut"><h2 id="authTitle">Log in</h2><input id="uname" placeholder="Username" hidden><input id="email" type="email" placeholder="Email"><input id="pass" type="password" placeholder="Password (6+ characters)"><select id="sage" aria-label="Your age" class="wide" hidden><option value="">How old are you?</option><option value="under13">Under 13</option><option value="teen">13 to 17</option><option value="adult">18 or older</option></select><button class="main" id="auth">Log in</button><p><span id="ask">Don't have an account?</span> <button class="link" id="swap">Sign up</button></p></div>
@@ -181,8 +187,9 @@ header #askai{color:var(--accent)}header #askai svg{margin:0}.aitag{font-size:11
 <div id="tray" hidden><div class="trow"><b id="picked"></b><button id="done" class="link">Done</button></div>
 <div class="trow" id="dots"></div><div id="vtabs"></div><div id="pane"></div><button id="shb" class="main">Post your revelation</button></div>
 <button id="fab" aria-label="New post"></button><nav id="nav"></nav><div id="mroom" hidden><div class="mtop"><b id="mname"></b><span id="mstate"></span></div>
+<div id="mcode" class="card" hidden><span class="meta">Meeting code</span><b class="bigcode name"></b><button id="mshare" class="main mini">Share code</button></div>
 <div id="mtile"><video id="mvid" autoplay muted playsinline></video><div id="mface"></div><span id="mwho"></span></div>
-<a id="mcall" target="_blank" rel="noopener noreferrer">Start the video call</a><p id="mhint">The call opens in a new tab, where you see everyone, share your screen and chat.</p>
+<a id="mcall" target="_blank" rel="noopener noreferrer">Join meeting</a><p id="mhint">The meeting opens in a new tab, with share screen and chat in its toolbar. An iPhone needs the free Jitsi Meet app to share its screen.</p>
 <div id="mbar"><button id="mmic"></button><button id="mcam"></button><button id="minv"></button><button id="mleave"></button></div></div><div id="welcome"><b class="wlogo">Bibligram</b><p class="wverse">Your word is a lamp to my feet and a light to my path.<small>Psalm 119:105</small></p><div id="wbtns" hidden><button id="wlogin" class="main full">Log in</button><button id="wsign" class="full">Sign up</button><button id="wread" class="link">Read the Bible without an account</button></div></div><div id="veil" hidden><div id="sheet"></div></div></div>
 <script>
 (()=>{
@@ -201,9 +208,9 @@ function mode(){app.classList.toggle("light",db.light);$("mode").innerHTML=svg(d
 mode();$("mode").onclick=()=>{db.light=!db.light;save();mode()};
 function bar(box,items,pick){items.forEach(([id,label,d],i)=>{const b=el("button","",i?"":"on");b.innerHTML=svg(d)+label;b.dataset.id=id;
  b.onclick=()=>{[...box.children].forEach(x=>x.classList.toggle("on",x==b));pick(id)};box.append(b)})}
-function page(id){if(authReady&&!user&&!OPEN_PAGES.includes(id))return welcome();if(id=="meet")showUpcoming();say("");$("settings").hidden=true;$("draftbar").hidden=id=="compose"||!hasDraft();if(id!="read"&&playing)quiet();app.classList.toggle("reading",id=="read");app.classList.toggle("onprofile",id=="me");if(id=="read"&&!$("text").childElementCount)load();app.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id==id));[...$("nav").children].forEach(b=>b.classList.toggle("on",b.dataset.id==(id=="comm"?"read":["groups","groupview","smallview","churches"].includes(id)?"feed":id)));
+function page(id){if(authReady&&!user&&!OPEN_PAGES.includes(id))return welcome();showSoon();if(id=="meet")showUpcoming();say("");$("settings").hidden=true;$("draftbar").hidden=id=="compose"||!hasDraft();if(id!="read"&&playing)quiet();app.classList.toggle("reading",id=="read");app.classList.toggle("onprofile",id=="me");if(id=="read"&&!$("text").childElementCount)load();app.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id==id));[...$("nav").children].forEach(b=>b.classList.toggle("on",b.dataset.id==(id=="comm"?"read":["groups","groupview","smallview","churches"].includes(id)?"feed":id)));
  if(id=="feed"){finder(false);feed()}if(id=="groups")listGroups();if(id=="chats")chats();if(id=="me")openProfile(user?.id)}
-bar($("nav"),[["read","Read",book],["meet","Meetings","M3 6h12v12H3zM15 10l6-3v10l-6-3"],["feed","Home","M3 11l9-8 9 8v10h-6v-6H9v6H3z"],["growth","Growth","M12 21v-9M12 12c0-4-3-7-8-7 0 5 3 7 8 7M12 14c0-4 3-6 8-6 0 4-3 6-8 6"],["me","Profile","M12 3a5 5 0 100 10 5 5 0 000-10zM4 21c0-8 16-8 16 0"]],page);
+bar($("nav"),[["meet","Meetings","M3 6h12v12H3zM15 10l6-3v10l-6-3"],["feed","Home","M3 11l9-8 9 8v10h-6v-6H9v6H3z"],["read","Read",book],["growth","Grow","M13 2L4 14h7l-1 8 9-12h-7z"],["me","Profile","M12 3a5 5 0 100 10 5 5 0 000-10zM4 21c0-8 16-8 16 0"]],page);
 [...$("nav").children].forEach(b=>b.classList.toggle("on",b.dataset.id=="feed"));
 
 const names="Genesis,Exodus,Leviticus,Numbers,Deuteronomy,Joshua,Judges,Ruth,1 Samuel,2 Samuel,1 Kings,2 Kings,1 Chronicles,2 Chronicles,Ezra,Nehemiah,Esther,Job,Psalms,Proverbs,Ecclesiastes,Song of Solomon,Isaiah,Jeremiah,Lamentations,Ezekiel,Daniel,Hosea,Joel,Amos,Obadiah,Jonah,Micah,Nahum,Habakkuk,Zephaniah,Haggai,Zechariah,Malachi,Matthew,Mark,Luke,John,Acts,Romans,1 Corinthians,2 Corinthians,Galatians,Ephesians,Philippians,Colossians,1 Thessalonians,2 Thessalonians,1 Timothy,2 Timothy,Titus,Philemon,Hebrews,James,1 Peter,2 Peter,1 John,2 John,3 John,Jude,Revelation".split(",");
@@ -755,7 +762,7 @@ async function openGroup(id,tab){page("groupview");const box=$("groupview");box.
  const views={Posts:async()=>{let q=query().eq("group_id",id);if(hasSmall)q=q.is("small_id",null);const posts=await fetchPosts(q);
    const write=joined?[btn("Write in this community","main full",async()=>compose(g))]:[];
    return[...await pins(id,leads&&hasSmall,()=>redraw("Posts")),...write,...posts.map(p=>card(p,()=>redraw("Posts"),owner)),...(posts.length?[]:[el("p","No posts yet.","meta")])]},
-  Meetings:async()=>joined?meetingsFor(id,null,leads,()=>redraw("Meetings")):[el("p","Join the community to see its meetings.")],
+  Meetings:async()=>joined?[...await communityRoom(g),...await meetingsFor(id,null,leads,()=>redraw("Meetings"))]:[el("p","Join the community to see its meetings.")],
   "Small groups":async()=>{if(!hasSmall)return[el("p",needSmall)];if(!joined)return[el("p","Join the community to see its small groups.")];
    const list=check(await sb.from("small_groups").select("*").eq("group_id",id).order("name"));
    const out=list.map(s=>{const b=el("button",s.name,"card full comm");b.append(el("span",(s.purpose||"Bible study")+" \u00b7 "+shortAccess(s)+(s.about?" \u00b7 "+s.about:""),"meta"));b.onclick=()=>openSmall(s.id);return b});
@@ -790,7 +797,7 @@ async function openSmall(id,tab){page("smallview");const box=$("smallview");box.
   Prayer:async()=>prayerTab(id,runs,()=>redraw("Prayer")),
   Plan:async()=>planTab(id,runs,members,()=>redraw("Plan")),
   Meet:async()=>{const planned=await meetingsFor(s.group_id,id,runs,()=>redraw("Meet"));const room=check(await sb.from("small_rooms").select("room").eq("small_id",id))[0];if(!room)return planned;
-   const a=el("a","Join the video meeting","main full meetlink");a.href="https://meet.jit.si/Bibligram-"+room.room;a.target="_blank";a.rel="noopener noreferrer";return[...planned,a,el("p","This group always uses the same room. Only members see the link here, so do not post it elsewhere.","meta")]},
+   const a=el("a","Join the video meeting","main full meetlink");a.href="https://meet.jit.si/Bibligram-"+room.room;a.target="_blank";a.rel="noopener noreferrer";const share=el("button","Share link","link mini");share.onclick=()=>shareRoom(room.room);return[...planned,a,share,el("p","This group always uses the same room. Only members see the link here, so do not post it elsewhere.","meta")]},
   Members:async()=>{const out=runs?[...await requests(s.group_id,id,()=>redraw("Members")),await inviteBox(s.group_id,id,()=>redraw("Members"))]:[];
    if(runs&&s.purpose=="Mentorship")out.push(...await checkins(id,members,()=>redraw("Members")));
    out.push(el("h3","Members: "+members.length),...members.map(m=>{const row=el("div","","head");row.append(el("span",m.profiles?.username||"Member"));
@@ -996,7 +1003,7 @@ const guide=[
  [/find.*(people|person|friend)|follow|search.*people/,"Use the search icon at the top to find people.","Go to Home","feed"],
  [/profile|photo|picture|bio|account|log ?in|sign ?up|password|delete/,"Open Profile. Log in there, then Edit profile to change your details or delete your account.","Open Profile","me"],
  [/report|block/,"Tap the reply bubble under a post to find Report and Block. Profiles have them too.","Go to Home","feed"],
- [/sermon|growth|reading plan/,"Growth holds topics. Materials have not been added yet.","Open Growth","growth"],
+ [/sermon|grow|reading plan/,"Grow holds topics. Materials have not been added yet.","Open Growth","growth"],
  [/post|revelation|tweet/,"Tap the round + button on Home to write a post, or tap a verse in Read and choose Post your revelation.","Go to Home","feed"],
  [/read|bible|chapter/,"Open Read and tap the book name to choose a chapter.","Open Read","read"]];
 const spot=q=>{for(const n of [...names].sort((a,b)=>b.length-a.length)){const m=q.match(new RegExp(`(?:^|[^a-z0-9])${n}\\s+(\\d+)(?:\\s*(?::|verse)\\s*(\\d+))?`,"i"));if(m)return{n,c:+m[1],v:+(m[2]||0)}}return null};
@@ -1057,17 +1064,21 @@ async function startMedia(){stopMedia();const mine=opening;
  try{const got=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user"},audio:false});if(mine!=opening)return got.getTracks().forEach(t=>t.stop());stream=got;$("mvid").srcObject=got;$("mstate").textContent="Preview, only you can see this"}
  catch(e){if(mine!=opening)return;$("mstate").textContent="No camera preview here"}
  controls()}
-function openRoom(code){meeting=code;micOn=camOn=true;const who=user?.email?.split("@")[0]||"You";
- $("mname").textContent=code.replace(/-[a-z0-9]{6}$/,"").replace(/_/g," ");$("mface").textContent=who[0].toUpperCase();$("mwho").textContent="You";$("mroom").hidden=false;controls();startMedia()}
+// A code like 482 913 077 stands for the room Meeting_482-913077
+const shortCode=room=>room.match(/^Meeting_(\d{3})-(\d{6})$/)?.slice(1).join("").replace(/(\d{3})(?=\d)/g,"$1 ");
+const newRoom=()=>{const d=String(crypto.getRandomValues(new Uint32Array(1))[0]%1e9).padStart(9,"0");return`Meeting_${d.slice(0,3)}-${d.slice(3)}`};
+function openRoom(code,title,host){meeting=code;micOn=true;camOn=false;const short=shortCode(code);$("mcode").hidden=!short;if(short)$("mcode").querySelector("b").textContent=short;$("mcall").textContent=host?"Start meeting":"Join meeting";const who=user?.email?.split("@")[0]||"You";
+ $("mname").textContent=title||code.replace(/-[a-z0-9]{6}$/,"").replace(/_/g," ");$("mface").textContent=who[0].toUpperCase();$("mwho").textContent="You";$("mroom").hidden=false;startMedia()}
 function leaveRoom(){stopMedia();$("mroom").hidden=true}
 $("mk").querySelector("i").innerHTML=svg(CAM);$("mjoin").querySelector("i").innerHTML=svg(ADD);
-$("mk").onclick=()=>{const n=$("room").value.trim().replace(/\s+/g,"_").replace(/\W/g,"")||"Meeting";openRoom(`${n}-${Math.random().toString(36).slice(2,8).padEnd(6,"0")}`)};
+$("mk").onclick=()=>openRoom(newRoom(),$("room").value.trim()||"Meeting",true);
 $("mjoin").onclick=()=>{$("joinrow").hidden=!$("joinrow").hidden};
-$("jgo").onclick=()=>{const code=$("jcode").value.match(/(?:Bibligram-)?([A-Za-z0-9_]+-[a-z0-9]{6})(?![A-Za-z0-9_-])/)?.[1];if(!code)return say("Paste the whole invite link or meeting code.");say("");openRoom(code)};
+$("jgo").onclick=()=>{const d=$("jcode").value.replace(/[\s-]/g,"");if(/^\d{9}$/.test(d)){say("");return openRoom(`Meeting_${d.slice(0,3)}-${d.slice(3)}`,"Meeting")}const code=$("jcode").value.match(/(?:Bibligram-)?([A-Za-z0-9_]+-[a-z0-9]{6})(?![A-Za-z0-9_-])/)?.[1];if(!code)return say("Paste the whole invite link or meeting code.");say("");openRoom(code)};
 $("mmic").onclick=()=>{micOn=!micOn;controls()};
 $("mcam").onclick=()=>{camOn=!camOn;startMedia()};
-$("minv").onclick=async()=>{try{await navigator.clipboard.writeText(meetUrl(meeting));$("mstate").textContent="Invite link copied"}catch(e){prompt("Copy this invite link",meetUrl(meeting))}};
-$("mcall").onclick=()=>{stopMedia();$("mvid").hidden=true;$("mface").hidden=false;$("mstate").textContent="Call opened in a new tab"};
+$("minv").onclick=$("mshare").onclick=async()=>{const short=shortCode(meeting),text=(short?"Join my Bibligram meeting. Code: "+short+"\n":"")+meetUrl(meeting);
+ try{if(navigator.share)await navigator.share({text});else{await navigator.clipboard.writeText(text);$("mstate").textContent="Invite copied"}}catch(e){if(e.name!="AbortError")prompt("Copy this invite",text)}};
+$("mcall").onclick=()=>{stopMedia();$("mvid").hidden=true;$("mface").hidden=false;$("mstate").textContent="Meeting opened in a new tab"};
 $("mleave").onclick=leaveRoom;
 let au;$("music").onclick=()=>{if(!au){au=new AudioContext();[130.8,196,261.6].forEach(f=>{const o=au.createOscillator(),g=au.createGain();o.frequency.value=f;g.gain.value=.03;o.connect(g).connect(au.destination);o.start()});$("music").classList.add("on")}
  else{const on=au.state=="running";on?au.suspend():au.resume();$("music").classList.toggle("on",!on)}};
@@ -1236,40 +1247,82 @@ const atStart=()=>{authReady=true;if(user)$("welcome").hidden=true;else{page("re
 const enter=(up)=>{$("welcome").hidden=true;page("me");openProfile(null);if(signup!=up)$("swap").onclick()};
 $("wlogin").onclick=()=>enter(false);$("wsign").onclick=()=>enter(true);
 $("wread").onclick=()=>{$("welcome").hidden=true;page("read")};
+// Permanent rooms and calendar reminders
+async function roomFor(group_id,small_id){if(!group_id)return null;try{if(small_id)return(await sb.from("small_rooms").select("room").eq("small_id",small_id)).data?.[0]?.room||null;
+  const r=await sb.rpc("community_room",{g:String(group_id)});return r.error?null:r.data}catch{return null}}
+async function shareRoom(code){const url=meetUrl(code);try{if(navigator.share)await navigator.share({url});else{await navigator.clipboard.writeText(url);say("Link copied.")}}catch(e){if(e.name!="AbortError")say(url)}}
+async function communityRoom(g){const code=await roomFor(g.id);if(!code)return[];const card=el("div","","card"),row=el("div","","head"),join=el("button","Join the room","main mini"),share=el("button","Share link","link mini");
+ card.append(el("b","Community room"),el("div","Always open, always the same link.","meta"));join.onclick=()=>openRoom(code,g.name);share.onclick=()=>shareRoom(code);row.append(join,share);card.append(row);return[card]}
+// A calendar file makes the phone itself do the reminding. Local wall-clock time, so weekly meetings keep their hour.
+async function remind(m){const room=await roomFor(m.group_id,m.small_id)||m.room,pad=n=>String(n).padStart(2,"0"),
+  local=d=>""+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+"T"+pad(d.getHours())+pad(d.getMinutes())+"00",
+  esc=t=>String(t).replace(/\\/g,"\\\\").replace(/[;,]/g,"\\$&").replace(/\r?\n/g,"\\n");
+ const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Bibligram//EN","BEGIN:VEVENT","UID:bibligram-meeting-"+m.id,"DTSTAMP:"+new Date().toISOString().replace(/[-:]|\.\d+/g,""),
+  "DTSTART:"+local(m.at),"DURATION:PT1H",...(m.weekly?["RRULE:FREQ=WEEKLY"]:[]),"SUMMARY:"+esc(m.title),"DESCRIPTION:"+esc("Join: "+meetUrl(room)),"URL:"+meetUrl(room),
+  "BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+esc(m.title),"TRIGGER:-PT10M","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
+ const a=el("a");a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));a.download="meeting.ics";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}
+async function showSoon(){const box=$("soon");if(!user||!sb||!hasMeetings){box.replaceChildren();return}
+ const r=await sb.from("meetings").select("*").limit(200);if(r.error)return box.replaceChildren();
+ const m=r.data.map(m=>({...m,at:nextTime(m)})).filter(m=>m.at-Date.now()<18e5&&Date.now()-m.at<36e5).sort((a,b)=>a.at-b.at)[0];if(!m)return box.replaceChildren();
+ const card=el("div","","card"),join=el("button","Join meeting","main mini");card.append(el("b",m.at>Date.now()?"Starting soon":"Happening now"),el("div",m.title,"meta name"),join);
+ join.onclick=async()=>openRoom(await roomFor(m.group_id,m.small_id)||m.room,m.title);box.replaceChildren(card)}
+setInterval(showSoon,6e4);
 // Scheduled meetings
 let hasMeetings=true;
 const nextTime=m=>{const d=new Date(m.starts_at);while(m.weekly&&d<Date.now()-72e5)d.setDate(d.getDate()+7);return d};
 async function meetingCards(list,canCancel,redraw,names){
- return list.map(m=>({...m,at:nextTime(m)})).filter(m=>m.at>Date.now()-72e5).sort((a,b)=>a.at-b.at).map(m=>{const card=el("div","","card"),row=el("div","","head"),join=el("button","Join meeting","main mini");
+ return list.map(m=>({...m,at:m.on||nextTime(m)})).filter(m=>m.on||m.at>Date.now()-72e5).sort((a,b)=>a.at-b.at).map(m=>{const card=el("div","","card"),row=el("div","","head"),join=el("button","Join meeting","main mini");
   card.append(el("b",m.title,"name"),el("div",m.at.toLocaleString(db.lang||"en",{weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}),"meta"));
-  if(m.weekly)card.append(el("div","Every week","meta"));if(names?.[m.group_id])card.append(el("div",names[m.group_id],"meta name"));
-  join.onclick=()=>openRoom(m.room);row.append(join);
-  if(canCancel){const no=el("button","Cancel meeting","link mini");no.onclick=async()=>{if(!no.dataset.arm){no.dataset.arm=1;no.textContent="Tap again to cancel it";return}const r=await sb.from("meetings").delete().eq("id",m.id);if(r.error)return say(r.error.message);redraw()};row.append(no)}
+  if(m.weekly)card.append(el("div","Every week","meta"));if(!m.group_id&&shortCode(m.room))card.append(el("div","Code: "+shortCode(m.room),"meta name"));if(names?.[m.group_id])card.append(el("div",names[m.group_id],"meta name"));
+  join.onclick=async()=>openRoom(await roomFor(m.group_id,m.small_id)||m.room,m.title);row.append(join);
+  const bell=el("button","Add to my calendar","link mini");bell.onclick=()=>remind(m);row.append(bell);
+  if(!m.group_id){const share=el("button","Share link","link mini");share.onclick=()=>shareRoom(m.room);row.append(share)}
+  if(canCancel||!m.group_id){const no=el("button","Cancel meeting","link mini");no.onclick=async()=>{if(!no.dataset.arm){no.dataset.arm=1;no.textContent="Tap again to cancel it";return}const r=await sb.from("meetings").delete().eq("id",m.id);if(r.error)return say(r.error.message);redraw()};row.append(no)}
   card.append(row);return card})}
 function scheduleForm(group_id,small_id,redraw){const box=el("details","","card"),title=el("input","","wide"),when=el("input","","wide"),label=el("label"),weekly=el("input"),go=el("button","Schedule","main full");
  title.placeholder="Meeting title";title.maxLength=80;title.setAttribute("aria-label","Meeting title");when.type="datetime-local";when.setAttribute("aria-label","Date and time");
  weekly.type="checkbox";label.append(weekly," Repeat every week");
  go.onclick=async()=>{if(!title.value.trim())return say("Give it a name first.");const at=new Date(when.value);if(!when.value||isNaN(at))return say("Pick a date and time.");if(at<Date.now())return say("Pick a time that has not passed.");
   const slug=title.value.trim().replace(/\s+/g,"_").replace(/\W/g,"").slice(0,40)||"Meeting",code=Math.random().toString(36).slice(2,8).padEnd(6,"0");
-  go.disabled=true;const r=await sb.from("meetings").insert({group_id,small_id,title:title.value.trim(),starts_at:at.toISOString(),weekly:weekly.checked,room:`${slug}-${code}`});go.disabled=false;
-  if(r.error)return say(r.error.message);say("");redraw()};
+  go.disabled=true;const r=await sb.from("meetings").insert({group_id,small_id,title:title.value.trim(),starts_at:at.toISOString(),weekly:weekly.checked,room:group_id?`${slug}-${code}`:newRoom()});go.disabled=false;
+  if(r.error)return say(!group_id&&/group_id|policy/.test(r.error.message)?"Run the personal meetings setup in Supabase first.":r.error.message);say("");redraw()};
  box.append(el("summary","Schedule a meeting"),title,when,label,go);return box}
 async function meetingsFor(group_id,small_id,runs,redraw){if(!hasMeetings)return[el("p","Run the meetings setup in Supabase first.")];
  let q=sb.from("meetings").select("*").eq("group_id",group_id);q=small_id?q.eq("small_id",small_id):q.is("small_id",null);const r=await q;
  if(r.error){hasMeetings=false;return[el("p","Run the meetings setup in Supabase first.")]}
  const cards=await meetingCards(r.data,runs,redraw);
  return[...(runs?[scheduleForm(group_id,small_id,redraw)]:[]),...cards,...(cards.length?[]:[el("p","No meetings scheduled yet.","meta")])]}
-async function showUpcoming(){const box=$("upcoming");box.replaceChildren();if(!user||!sb)return;
- const r=await sb.from("meetings").select("*").limit(200);if(r.error)return;
- const ids=[...new Set(r.data.map(m=>m.group_id))],groups=ids.length?check(await sb.from("groups").select("*").in("id",ids)):[];
- const cards=await meetingCards(r.data,false,showUpcoming,Object.fromEntries(groups.map(g=>[g.id,g.name])));
- box.replaceChildren(el("h3","Coming up"),...cards,...(cards.length?[]:[el("p","Nothing scheduled. Leaders schedule meetings inside their community or small group.","meta")]))}
+// Meetings page: schedule your own, a month calendar, and the list
+let calMonth=null,calDay=null;
+const dayKey=d=>d.getFullYear()+"-"+d.getMonth()+"-"+d.getDate();
+function occurrences(list,from,to){const out=[];for(const m of list){const d=new Date(m.starts_at);
+  while(d<to){if(d>=from)out.push({...m,on:new Date(d)});if(!m.weekly)break;d.setDate(d.getDate()+7)}}return out}
+function calendar(list){const lang=db.lang||"en",y=calMonth.getFullYear(),mo=calMonth.getMonth(),box=el("div","","card cal"),head=el("div","","calhead"),grid=el("div","","calgrid");
+ const step=(text,label,by)=>{const b=el("button",text,"link");b.setAttribute("aria-label",label);b.onclick=()=>{calMonth=new Date(y,mo+by,1);calDay=null;showUpcoming()};return b};
+ head.append(step("\u2039","Previous month",-1),el("b",calMonth.toLocaleDateString(lang,{month:"long",year:"numeric"})),step("\u203a","Next month",1));
+ for(let i=0;i<7;i++)grid.append(el("span",new Date(2023,0,1+i).toLocaleDateString(lang,{weekday:"narrow"}),"meta"));
+ for(let i=new Date(y,mo,1).getDay();i>0;i--)grid.append(el("span"));
+ const busy=new Set(occurrences(list,new Date(y,mo,1),new Date(y,mo+1,1)).map(m=>dayKey(m.on)));
+ for(let n=1,last=new Date(y,mo+1,0).getDate();n<=last;n++){const d=new Date(y,mo,n),k=dayKey(d),b=el("button",String(n),"day"+(busy.has(k)?" busy":"")+(k==dayKey(new Date())?" today":"")+(calDay&&k==dayKey(calDay)?" sel":""));
+  b.setAttribute("aria-label",d.toLocaleDateString(lang,{month:"long",day:"numeric"}));b.onclick=()=>{calDay=calDay&&k==dayKey(calDay)?null:d;showUpcoming()};grid.append(b)}
+ box.append(head,grid,el("div","Tap a day to see or schedule.","meta"));return box}
+async function showUpcoming(){const box=$("upcoming");if(!user||!sb)return box.replaceChildren();
+ const r=await sb.from("meetings").select("*").limit(200);if(r.error)return box.replaceChildren(el("p","Run the meetings setup in Supabase first."));
+ const ids=[...new Set(r.data.map(m=>m.group_id).filter(Boolean))],groups=ids.length?check(await sb.from("groups").select("*").in("id",ids)):[];
+ const now=new Date();calMonth||=new Date(now.getFullYear(),now.getMonth(),1);
+ const form=scheduleForm(null,null,showUpcoming),day=calDay;
+ if(day){const at=new Date(day);at.setHours(18,0,0,0);if(at<now&&dayKey(day)==dayKey(now))at.setHours(23,0,0,0);
+  if(at>now){const pad=n=>String(n).padStart(2,"0");form.querySelector("input[type=datetime-local]").value=at.getFullYear()+"-"+pad(at.getMonth()+1)+"-"+pad(at.getDate())+"T"+pad(at.getHours())+":00";form.open=true}}
+ const list=day?occurrences(r.data,day,new Date(day.getFullYear(),day.getMonth(),day.getDate()+1)):r.data;
+ const cards=await meetingCards(list,false,showUpcoming,Object.fromEntries(groups.map(g=>[g.id,g.name])));
+ const title=day?el("h3",day.toLocaleDateString(db.lang||"en",{weekday:"long",month:"long",day:"numeric"})):el("h3","Coming up");
+ box.replaceChildren(form,calendar(r.data),title,...cards,...(cards.length?[]:[el("p",day?"Nothing on this day.":"Nothing scheduled yet.","meta")]))}
 // App language. Only the app's own words are translated, never what people write or the Bible text.
 const LANGS=[["en","English"],["es","Espa\u00f1ol"],["fr","Fran\u00e7ais"],["pt","Portugu\u00eas"],["zh","\u4e2d\u6587"],["ko","\ud55c\uad6d\uc5b4"]];
 const UIWORDS=new Map(`Read|Leer|Lire|Ler|阅读|읽기
 Meetings|Reuniones|Réunions|Reuniões|会议|모임
 Home|Inicio|Accueil|Início|首页|홈
-Growth|Crecimiento|Croissance|Crescimento|成长|성장
+Grow|Crecer|Grandir|Crescer|成长|성장
 Profile|Perfil|Profil|Perfil|个人主页|프로필
 Following|Siguiendo|Abonnements|Seguindo|关注|팔로잉
 Discover|Descubrir|Découvrir|Descobrir|发现|둘러보기
@@ -1400,6 +1453,23 @@ Meeting title|Título de la reunión|Titre de la réunion|Título da reunião|�
 Repeat every week|Repetir cada semana|Répéter chaque semaine|Repetir toda semana|每周重复|매주 반복
 Every week|Cada semana|Chaque semaine|Toda semana|每周|매주
 Cancel meeting|Cancelar reunión|Annuler la réunion|Cancelar reunião|取消会议|모임 취소
+Add to my calendar|Añadir a mi calendario|Ajouter à mon calendrier|Adicionar ao meu calendário|添加到我的日历|내 캘린더에 추가
+Community room|Sala de la comunidad|Salle de la communauté|Sala da comunidade|社区会议室|커뮤니티 방
+Always open, always the same link.|Siempre abierta, siempre el mismo enlace.|Toujours ouverte, toujours le même lien.|Sempre aberta, sempre o mesmo link.|随时开放，链接不变。|항상 열려 있고 링크는 같습니다.
+Join the room|Entrar en la sala|Rejoindre la salle|Entrar na sala|进入会议室|방 참여
+Share link|Compartir enlace|Partager le lien|Compartilhar link|分享链接|링크 공유
+Starting soon|Empieza pronto|Commence bientôt|Começa em breve|即将开始|곧 시작
+Happening now|En curso ahora|En cours|Acontecendo agora|正在进行|지금 진행 중
+Tap a day to see or schedule.|Toca un día para ver o programar.|Touchez un jour pour voir ou planifier.|Toque num dia para ver ou agendar.|点击日期查看或安排。|날짜를 눌러 확인하거나 예약하세요.
+Nothing on this day.|Nada este día.|Rien ce jour-là.|Nada neste dia.|这一天没有安排。|이 날은 일정이 없습니다.
+Nothing scheduled yet.|Aún no hay nada programado.|Rien de prévu pour l’instant.|Nada agendado ainda.|暂无安排。|아직 예정된 일정이 없습니다.
+Previous month|Mes anterior|Mois précédent|Mês anterior|上个月|이전 달
+Next month|Mes siguiente|Mois suivant|Próximo mês|下个月|다음 달
+Meeting code|Código de reunión|Code de réunion|Código da reunião|会议代码|회의 코드
+Share code|Compartir código|Partager le code|Compartilhar código|分享代码|코드 공유
+Start meeting|Iniciar reunión|Démarrer la réunion|Iniciar reunião|开始会议|회의 시작
+The meeting opens in a new tab, with share screen and chat in its toolbar. An iPhone needs the free Jitsi Meet app to share its screen.|La reunión se abre en otra pestaña, con compartir pantalla y chat en su barra. Un iPhone necesita la app gratuita Jitsi Meet para compartir pantalla.|La réunion s’ouvre dans un nouvel onglet, avec le partage d’écran et le chat dans sa barre. Un iPhone a besoin de l’application gratuite Jitsi Meet pour partager son écran.|A reunião abre em outra aba, com compartilhamento de tela e chat na barra. Um iPhone precisa do app gratuito Jitsi Meet para compartilhar a tela.|会议在新标签页打开，工具栏中有屏幕共享和聊天。iPhone 需要免费的 Jitsi Meet 应用才能共享屏幕。|회의는 새 탭에서 열리며 도구 모음에 화면 공유와 채팅이 있습니다. iPhone에서 화면을 공유하려면 무료 Jitsi Meet 앱이 필요합니다.
+Type the meeting code or paste the link|Escribe el código o pega el enlace|Saisissez le code ou collez le lien|Digite o código ou cole o link|输入会议代码或粘贴链接|회의 코드를 입력하거나 링크를 붙여넣으세요
 No meetings scheduled yet.|Aún no hay reuniones programadas.|Aucune réunion prévue.|Nenhuma reunião agendada.|暂无安排的会议。|예정된 모임이 없습니다.`.split("\n").map(l=>{const [en,...rest]=l.split("|");return[en,rest]}));
 const KEEP=".body>p,.body b,.head b,.quote,.name,.who,#cname,.bio,.msg,#text,#res,.vtext,.ref,.pin p,.mark,.av,#picked,#pane .def,#theirs .card,textarea,script,style";
 const orig=new WeakMap();
