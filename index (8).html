@@ -49,7 +49,7 @@ nav button.on,.tabs button.on{color:var(--fg);background:#6366f140}
 #tray{padding:10px 16px;border-top:1px solid var(--line);background:var(--solid);max-height:62%;overflow-y:auto}
 .trow{display:flex;gap:10px;align-items:center;margin:4px 0}#picked{flex:1}#tray .trow>button:not(.link):not(.dot){flex:1}
 .dot{width:36px;height:36px;border-radius:50%;padding:0;flex:none}#out textarea{margin-top:6px}
-#veil{position:absolute;inset:0;background:#0008;z-index:6;display:flex;align-items:flex-end}
+#veil{position:absolute;inset:0;background:#0008;z-index:40;display:flex;align-items:flex-end}
 #sheet{width:100%;max-height:80%;overflow-y:auto;background:var(--solid);border-radius:22px 22px 0 0;padding:16px 18px}
 #sheet h3{margin:0 0 8px}.item{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:12px 2px}.item.on{font-weight:700}
 .nums{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
@@ -86,7 +86,7 @@ div.av{background:var(--fg);color:var(--bg)}
 #app:has(#compose.on) header,#app:has(#share.on) header{display:none}#app:has(#feed.on) #fab,#app:has(#me.on) #fab{display:flex}#fab svg{width:26px;height:26px;margin:0}
 #posts{padding-bottom:70px}.write{display:flex;gap:10px;align-items:flex-start}#cface .av{width:42px;height:42px;font-size:18px}#app .write textarea{flex:1;border:0;background:none;resize:none;padding:8px 0;font-size:18px}
 #tools{display:flex;gap:6px;align-items:center;border-top:1px solid var(--line);padding-top:10px;margin-top:10px}#app .tool{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:7px 11px;background:none;font-size:13px;font-weight:600;color:var(--link);cursor:pointer;white-space:nowrap}.tool svg{width:17px;height:17px;margin:0}#count{margin-left:auto;font-size:12px;white-space:nowrap}.slides{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory}.slides>*{flex:0 0 88%;scroll-snap-align:start;min-width:0}.slides img.shot{aspect-ratio:1;object-fit:cover}#app label.pick{display:flex;align-items:center;justify-content:center;gap:8px;border:1px dashed var(--line);border-radius:10px;padding:14px;margin:8px 0;cursor:pointer;font-weight:600;color:var(--link)}label.pick svg{width:20px;height:20px;margin:0}#cardpick{display:block;margin:10px 0}#cardpick input{width:auto;margin-right:8px}#think{display:block;width:100%;text-align:left;padding:18px 16px;margin:0 0 6px;border:1px solid var(--line);border-radius:14px;background:none;color:var(--sub);font-size:17px}#gear{float:right}
-#rbar{gap:3px}#rbar .pill{flex:none;font-size:13px;padding-left:9px;padding-right:9px;white-space:nowrap}#rbar>span{flex:1;min-width:0}#rbar #refBtn{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}#buddy,#music,#snd{flex:none;padding:4px;background:none;border:0}#rbar #buddy svg,#rbar #music svg,#rbar #snd svg{width:20px;height:20px;margin:0}#music.on,#snd.on{color:var(--accent)}
+#rbar{gap:3px}#rbar .pill{flex:none;font-size:13px;padding-left:9px;padding-right:9px;white-space:nowrap}#rbar>span{flex:1;min-width:0}#rbar #refBtn{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}#notesBtn,#buddy,#music,#snd{flex:none;padding:4px;background:none;border:0}#rbar #notesBtn svg{width:20px;height:20px;margin:0}#rbar #buddy svg,#rbar #music svg,#rbar #snd svg{width:20px;height:20px;margin:0}#music.on,#snd.on{color:var(--accent)}
 #pane .word>button{position:relative;padding-right:28px}#pane .chev{position:absolute;right:2px;top:14px;width:18px;height:18px;margin:0;opacity:.45;transition:transform .2s}#pane .word.opened .chev{transform:rotate(180deg)}
 #app .write textarea,#app .write textarea:focus{border:0;outline:0;box-shadow:none;padding:8px 4px}
 #theirs .tabs{border-bottom:1px solid var(--line);margin:14px 0 10px}#theirs .tabs button{font-size:14px;font-weight:600;padding:10px 2px;border-radius:0;border-bottom:2px solid transparent}#theirs .tabs button.on{border-bottom-color:var(--accent)}
@@ -138,34 +138,66 @@ header #askai{color:var(--accent)}header #askai svg{margin:0}.aitag{font-size:11
 .churchmap{height:260px;border-radius:14px;overflow:hidden;border:1px solid var(--line);margin:8px 0;position:relative;z-index:0}.churchmap p{padding:12px}.tick{color:var(--accent);font-weight:800}.findchurch{margin-bottom:8px}#churches label{display:block;margin:8px 0}#churches label input{width:auto;margin-right:6px}
 #welcome{position:absolute;inset:0;z-index:20;background:var(--bg);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:32px 28px;gap:22px}#welcome .wlogo{font-size:42px;letter-spacing:-1.6px;animation:up .6s ease}.wverse{font:20px/1.6 Georgia,serif;margin:0;max-width:300px;animation:up .9s ease}.wverse small{display:block;margin-top:8px;font:13px sans-serif;color:var(--sub)}#wbtns{width:100%;max-width:300px;display:flex;flex-direction:column;gap:10px;margin-top:20px}#app #wbtns button{padding:13px;font-weight:600}#app #wbtns .link{padding:6px}summary{cursor:pointer;font-weight:600}details.card label{display:block;margin:8px 0}details.card label input{width:auto;margin-right:6px}
 @media(prefers-reduced-motion:reduce){#welcome *{animation:none!important}}
+.cal{text-align:center}.calhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}#app .calhead button{font-size:26px;padding:4px 16px}
+.calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-bottom:6px}
+#app .calgrid .day{position:relative;height:40px;padding:0;margin:0;border:0;border-radius:10px;background:none;color:inherit;font:inherit}
+#app .calgrid .day.today{font-weight:800;color:var(--accent)}#app .calgrid .day.sel{background:var(--accent);color:#fff}
+.calgrid .day.busy::after{content:"";position:absolute;left:50%;bottom:4px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--accent)}.calgrid .day.sel::after{background:#fff}
+#mroom #mcode{display:flex;flex-direction:column;align-items:center;gap:6px;margin:0 16px 10px;color:var(--ink,inherit)}#mroom #mcode[hidden]{display:none}
+#npad{position:fixed;left:0;right:0;bottom:var(--kb,0px);height:var(--vh,100dvh);max-width:620px;margin:0 auto;z-index:30;display:flex;flex-direction:column;gap:8px;padding:12px 16px 16px;box-sizing:border-box;background:var(--bg);text-align:left}
+#app.light #npad{background:#fbf7ee}#npad[hidden]{display:none}#npad.half{height:calc(var(--vh,100dvh)*.55);border-top:2px solid var(--accent);border-radius:18px 18px 0 0;box-shadow:0 -6px 24px #0004}
+#app.padhalf #read{padding-bottom:60vh}
+.nhead{flex:none;display:flex;justify-content:space-between;align-items:center;gap:8px}#npad .link{color:var(--accent)}
+.ntabs{display:flex;gap:6px;overflow-x:auto;flex:none}#app .ntabs .chip{flex:none;border-radius:999px;padding:5px 12px;margin:0}#app .ntabs .chip.on{background:var(--accent);color:#fff}
+.nlist{flex:1;overflow-y:auto;min-height:0}#app .ncard{display:flex;flex-direction:column;gap:4px;width:100%;text-align:left;border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 8px;background:none;color:inherit;font:inherit}
+.nref{color:var(--accent)}#app .ncard .nbody{font-weight:400}#npad h3{margin:0}.nverse{font-family:Georgia,serif;margin:0}#npad p.nverse{max-height:30%;overflow-y:auto;flex:none}
+.nbody,#app .ncard .nverse{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line}
+#app #npad textarea{flex:1;min-height:60px;width:100%;box-sizing:border-box;border:0;background:none;color:inherit;font:inherit;font-size:17px;line-height:1.5;resize:none;padding:0;margin:0}
+#app #npad .ntitle{border:0;background:none;color:inherit;font-size:22px;font-weight:800;padding:0;margin:0;width:100%}
+.ntools{flex:none;display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:8px}#app #npad .ntools select{width:auto;margin:0}#app #npad>button.main{margin:0;flex:none}#npad.half>button.main,#npad.half>button.main+button{display:none}
+.chphoto{display:block;width:100%;max-height:220px;object-fit:cover;border-radius:16px}
+.chacts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}#app .chacts a{text-decoration:none;padding:8px 14px;border-radius:10px}#app .chacts a.main{background:var(--accent);color:#fff;font-weight:700}
+#npad .ntop{margin:0;font-size:32px;letter-spacing:-.8px;flex:none}#npad .nhead:has(>:only-child){justify-content:flex-end}
+#app #npad .nfind{flex:none;width:100%;box-sizing:border-box;border:0;border-radius:12px;background:var(--line);color:inherit;padding:10px 14px;margin:0;font-size:16px}
+#npad .nback{margin:0;flex:none}#npad .nback:empty{display:none}#npad .nsec{margin:14px 2px 6px;font-size:17px}#npad .nsec:first-child{margin-top:4px}
+.ngroup{background:var(--bg);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+#app .ngroup .ncard{border:0;border-radius:0;margin:0;padding:11px 14px;gap:3px}#app .ngroup .ncard+.ncard{border-top:1px solid var(--line)}
+#app .ncard b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nline{display:flex;gap:10px;font-size:14px;color:var(--sub);min-width:0}.nwhen{flex:none}#app .ncard .nbody{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.nfoot{flex:none;display:flex;align-items:center;justify-content:center;position:relative;min-height:52px}
+#app .nplus{position:absolute;right:0;width:52px;height:52px;border-radius:50%;border:0;background:var(--accent);color:#fff;font-size:30px;line-height:1;padding:0 0 4px;cursor:pointer;box-shadow:0 4px 14px #0003}
+#npad .nstamp{margin:0;text-align:center;flex:none}#npad.half .nstamp,#npad.half .ntop{display:none}
+#app #navback{border:0;background:none;color:inherit;font-size:34px;line-height:1;padding:0 10px 4px 0;margin:0;cursor:pointer}#navback[hidden]{display:none}
+#askai small{display:block;font-size:9px;font-weight:700;line-height:1;white-space:nowrap}#chatBtn,#nav button{position:relative}#chatBtn.dot::after,#nav button.dot::after{content:"";position:absolute;top:2px;right:2px;width:9px;height:9px;border-radius:50%;background:#e5484d}#nav button.dot::after{right:calc(50% - 16px)}
+.topic{display:flex;gap:8px;align-items:center}.topic>:first-child{flex:1}#app .bm{border:0;background:none;color:var(--accent);font-size:22px;padding:6px;cursor:pointer}#topics{display:flex;flex-direction:column}
+.nrefs{flex:none;display:flex;gap:10px;flex-wrap:wrap}.nrefs:empty,#npad .ntabs:empty{display:none}
 </style>
-<div id="app"><header><b class="mark">Bibligram</b><button id="searchBtn" aria-label="Search people"></button><button id="add" style="display:none"></button><button id="mode" style="display:none"></button><button id="chatBtn" title="Messages" aria-label="Messages"></button><button id="bell" title="Notifications" aria-label="Notifications"></button><button id="askai" title="Ask Dan" aria-label="Ask Dan, your AI guide"></button><button id="gear" title="Settings" aria-label="Settings"></button></header><main><div id="draftbar" hidden><span>Writing a post</span><button id="draftback">Back to post</button></div>
+<div id="app"><header><button id="navback" aria-label="Back" hidden>&#8249;</button><b class="mark">Bibligram</b><button id="searchBtn" aria-label="Search people"></button><button id="add" style="display:none"></button><button id="mode" style="display:none"></button><button id="chatBtn" title="Messages" aria-label="Messages"></button><button id="bell" title="Notifications" aria-label="Notifications"></button><button id="askai" title="Ask Dan" aria-label="Ask Dan, your AI guide"></button><button id="gear" title="Settings" aria-label="Settings"></button></header><main><div id="draftbar" hidden><span>Writing a post</span><button id="draftback">Back to post</button></div>
 <h1>BIBLIGRAM</h1><p class="tag">Search any verse, see what the church has said about it.</p><p id="note"></p>
-<section id="read"><div id="rbar"><button id="refBtn" class="pill">John 1</button><button id="trBtn" class="pill">BSB</button><button id="commBtn" class="pill">Commentary</button><span></span><button id="buddy" aria-label="Accountability partner"></button><button id="music" aria-label="Instrumental sound"></button><button id="snd" aria-label="Listen to this chapter"></button></div>
+<div id="soon"></div><section id="read"><div id="rbar"><button id="refBtn" class="pill">John 1</button><button id="trBtn" class="pill">BSB</button><button id="notesBtn" aria-label="Notes" title="Notes"></button><span></span><button id="buddy" aria-label="Accountability partner"></button><button id="music" aria-label="Instrumental sound"></button><button id="snd" aria-label="Listen to this chapter"></button></div>
 <div hidden><select id="tr"><option value="BSB">BSB</option><option value="eng_kjv">KJV</option><option value="eng_web">WEB</option><option value="eng_asv">ASV</option></select><select id="bk"></select><input id="ch" type="number" value="1"><button id="go">Read</button></div>
 <h2 id="chead"></h2><div id="text"></div>
 <div id="arrows"><button id="prev" aria-label="Previous chapter">&#8249;</button><button id="next" aria-label="Next chapter">&#8250;</button></div></section>
 <section id="comm"><button id="cback" class="link">&#8249; Back to reading</button><h3>Commentary</h3><input id="q" class="wide" placeholder="Try John 1:1"><div class="row"><select id="who" hidden><option value="matthew-henry">Matthew Henry</option><option value="john-gill">John Gill</option><option value="adam-clarke">Adam Clarke</option><option value="jamieson-fausset-brown">Jamieson-Fausset-Brown</option></select><button class="main" id="find">Search</button></div><div class="tabs" id="tabs"></div><div id="res" class="card">Search a verse to begin.</div></section>
-<section id="growth"><h3>Grow</h3><p class="meta">Sermons and short readings by topic.</p><div id="topics"></div></section>
+<section id="growth"><h3>Grow</h3><div id="topics"></div></section>
 <section id="feed" class="on"><div id="finder" hidden><input id="psearch" class="wide" type="search" placeholder="Search people" aria-label="Search people" autocomplete="off"><div id="found"></div></div><div id="feedtabs" class="tabs ubar"><button id="tFollow" class="on">Following</button><button id="tDisc">Discover</button><button id="tComm">Communities</button></div><div id="posts"></div></section>
-<section id="ai"><button id="aiback" class="link">&#8249; Home</button><h3>Hey, I’m Dan, your AI guide <span class="aitag">AI</span></h3><p class="meta">I can show you around Bibligram and open any verse for you. I follow a written guide, so I can’t answer open questions yet.</p><div id="chips"></div><div id="chat"></div><input id="aiq" class="wide" placeholder="Type your question" maxlength="200"><div class="row"><button id="aisend" class="main">Ask</button><button id="aimic">Talk</button><button id="aiclear" class="link">Clear</button></div></section><section id="partner"></section><section id="share"><div class="top"><button id="sback" class="link">Cancel</button><b>Share a verse</b><button class="main" id="slink">Post</button></div>
+<section id="ai"><button id="aiback" class="link">&#8249; Home</button><h3>Hey, I’m Dan, your guide</h3><p class="meta">I can show you around Bibligram and open any verse for you. I follow a written guide, so I can’t answer open questions yet.</p><div id="chips"></div><div id="chat"></div><input id="aiq" class="wide" placeholder="Type your question" maxlength="200"><div class="row"><button id="aisend" class="main">Ask</button><button id="aimic">Talk</button><button id="aiclear" class="link">Clear</button></div></section><section id="partner"></section><section id="share"><div class="top"><button id="sback" class="link">Cancel</button><b>Share a verse</b><button class="main" id="slink">Post</button></div>
 <p id="sref" class="meta"></p>
 <div id="stage"><div id="snone"></div><div id="sprev"></div><img id="scard" alt="Your verse on the picture you chose"></div>
 <textarea id="sthought" rows="3" maxlength="2000" placeholder="Add your thought" aria-label="Your thought"></textarea>
 <b class="label">Choose a picture (optional)</b>
 <div id="modes"><button id="nopic">No picture</button><label id="myphoto">My photo<input id="simg" type="file" accept="image/*" hidden></label></div>
 <div id="swatches"></div>
-<button id="ssave" class="full">Save picture to my phone</button></section>
+<button id="ssend" class="full main">Send picture</button><button id="ssave" class="full">Save picture to my phone</button></section>
 <section id="compose"><div class="top"><button id="nope" class="link">Cancel</button><b id="where">New post</b><span class="spacer"></span></div>
 <div class="pcard"><div class="chead"><div id="cface"></div><b id="cname"></b><button class="main" id="pub">Post</button></div>
 <textarea id="post" rows="4" maxlength="2000" placeholder="Share your thoughts or revelation" aria-label="Your post"></textarea>
 <div id="vbox"></div><div id="pprev"></div><div id="qprev"></div>
 <div id="vpick" hidden><input id="pref" placeholder="Verse, like John 1:1" aria-label="Verse"><button id="vadd">Add</button></div>
 <div id="tools"><label class="tool" title="Add photo" aria-label="Add photo"><input id="pimg" type="file" accept="image/*" multiple hidden></label><button id="tverse" class="tool" title="Add a verse" aria-label="Add a verse"></button><button id="ttag" class="tool" title="Tag someone" aria-label="Tag someone">@</button><span id="count" class="meta">0 / 2000</span></div></div></section>
-<section id="notices"></section><section id="groups"></section><section id="churches"></section><section id="smallview"></section><section id="chats"></section><section id="thread"></section><section id="groupview"></section>
+<section id="notices"></section><section id="groups"></section><section id="churches"></section><section id="church"></section><section id="smallview"></section><section id="chats"></section><section id="thread"></section><section id="groupview"></section>
 <section id="meet"><h3>Meetings</h3><div class="mtiles"><button id="mk"><i></i>New meeting</button><button id="mjoin"><i></i>Join</button></div>
 <input id="room" class="wide" placeholder="Meeting name (optional)" aria-label="Meeting name" maxlength="40">
-<div id="joinrow" class="sendrow" hidden><input id="jcode" placeholder="Paste the invite link or meeting code" aria-label="Invite link or meeting code"><button id="jgo" class="main">Go</button></div>
+<div id="joinrow" class="sendrow" hidden><input id="jcode" placeholder="Type the meeting code or paste the link" aria-label="Meeting code or link"><button id="jgo" class="main">Go</button></div>
 <div id="upcoming"></div><p class="meta">Small groups have their own room under their Meet tab.</p></section>
 <section id="me">
 <div class="auth" id="signedOut"><h2 id="authTitle">Log in</h2><input id="uname" placeholder="Username" hidden><input id="email" type="email" placeholder="Email"><input id="pass" type="password" placeholder="Password (6+ characters)"><select id="sage" aria-label="Your age" class="wide" hidden><option value="">How old are you?</option><option value="under13">Under 13</option><option value="teen">13 to 17</option><option value="adult">18 or older</option></select><button class="main" id="auth">Log in</button><p><span id="ask">Don't have an account?</span> <button class="link" id="swap">Sign up</button></p></div>
@@ -178,12 +210,13 @@ header #askai{color:var(--accent)}header #askai svg{margin:0}.aitag{font-size:11
 <p id="err" class="center" style="color:#fbbf24"></p></div>
 <div id="people"></div><div id="theirs"></div><div id="mine"></div></section>
 </main>
-<div id="tray" hidden><div class="trow"><b id="picked"></b><button id="done" class="link">Done</button></div>
-<div class="trow" id="dots"></div><div id="vtabs"></div><div id="pane"></div><button id="shb" class="main">Post your revelation</button></div>
+<div id="npad" hidden></div><div id="tray" hidden><div class="trow"><b id="picked"></b><button id="done" class="link">Done</button></div>
+<div class="trow" id="dots"></div><div id="vtabs"></div><div id="pane"></div><button id="shb" class="main">Share what God showed you</button></div>
 <button id="fab" aria-label="New post"></button><nav id="nav"></nav><div id="mroom" hidden><div class="mtop"><b id="mname"></b><span id="mstate"></span></div>
+<div id="mcode" class="card" hidden><span class="meta">Meeting code</span><b class="bigcode name"></b><button id="mshare" class="main mini">Share code</button></div>
 <div id="mtile"><video id="mvid" autoplay muted playsinline></video><div id="mface"></div><span id="mwho"></span></div>
-<a id="mcall" target="_blank" rel="noopener noreferrer">Start the video call</a><p id="mhint">The call opens in a new tab, where you see everyone, share your screen and chat.</p>
-<div id="mbar"><button id="mmic"></button><button id="mcam"></button><button id="minv"></button><button id="mleave"></button></div></div><div id="welcome"><b class="wlogo">Bibligram</b><p class="wverse">Your word is a lamp to my feet and a light to my path.<small>Psalm 119:105</small></p><div id="wbtns" hidden><button id="wlogin" class="main full">Log in</button><button id="wsign" class="full">Sign up</button><button id="wread" class="link">Read the Bible without an account</button></div></div><div id="veil" hidden><div id="sheet"></div></div></div>
+<a id="mcall" target="_blank" rel="noopener noreferrer">Join meeting</a><p id="mhint">The meeting opens in a new tab, with share screen and chat in its toolbar. An iPhone needs the free Jitsi Meet app to share its screen.</p>
+<div id="mbar"><button id="mmic"></button><button id="mcam"></button><button id="minv"></button><button id="mleave"></button></div></div><div id="welcome"><b class="wlogo">Bibligram</b><p class="wverse">Your word is a lamp to my feet and a light to my path.<small>Psalm 119:105</small></p><div id="wbtns" hidden><button id="wlogin" class="main full">Log in</button><button id="wsign" class="full">Sign up</button><button id="wread" class="link">Read the Bible without an account</button><p class="meta">By signing up you agree to the <button id="wterms" class="link">Terms</button> and <button id="wpriv" class="link">Privacy policy</button></p></div></div><div id="veil" hidden><div id="sheet"></div></div></div>
 <script>
 (()=>{
 const SUPABASE_URL="https://frbadfsiflfhiukrdztc.supabase.co";
@@ -192,16 +225,22 @@ const $=i=>document.getElementById(i),app=$("app");
 let db={notes:{},hl:{},shared:{},chat:[],light:false};
 try{db=Object.assign(db,JSON.parse(localStorage.getItem("bib")||"{}"))}catch(e){}
 if(!db.v11){db.v11=true;db.light=true}
-const save=()=>{try{localStorage.setItem("bib",JSON.stringify(db))}catch(e){}};
+const dark=matchMedia("(prefers-color-scheme: dark)");if(db.light===false)db.themed=true;if(!db.themed)db.light=!dark.matches;
+const store=()=>{try{localStorage.setItem("bib",JSON.stringify(db))}catch(e){}};
+let backupTimer;const save=()=>{store();clearTimeout(backupTimer);backupTimer=setTimeout(()=>backup(false),2500)};
 const el=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e};
 const svg=d=>`<svg viewBox="0 0 24 24"><path d="${d}"/></svg>`;
 const say=t=>$("note").textContent=t;
 const book="M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1zM12 6v14",people="M9 4a4 4 0 100 8 4 4 0 000-8zM2 21c0-8 14-8 14 0M16 4a4 4 0 010 8M18 15c3 1 4 3 4 6";
 function mode(){app.classList.toggle("light",db.light);$("mode").innerHTML=svg(db.light?"M21 13A9 9 0 1111 3a7 7 0 0010 10z":"M12 8a4 4 0 100 8 4 4 0 000-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1 1M18 18l1 1M19 5l-1 1M6 18l-1 1")}
-mode();$("mode").onclick=()=>{db.light=!db.light;save();mode()};
+mode();$("mode").onclick=()=>{db.light=!db.light;db.themed=true;save();mode()};
+dark.addEventListener("change",()=>{if(!db.themed){db.light=!dark.matches;mode()}});
 function bar(box,items,pick){items.forEach(([id,label,d],i)=>{const b=el("button","",i?"":"on");b.innerHTML=svg(d)+label;b.dataset.id=id;
  b.onclick=()=>{[...box.children].forEach(x=>x.classList.toggle("on",x==b));pick(id)};box.append(b)})}
-function page(id){if(authReady&&!user&&!OPEN_PAGES.includes(id))return welcome();if(id=="meet")showUpcoming();say("");$("settings").hidden=true;$("draftbar").hidden=id=="compose"||!hasDraft();if(id!="read"&&playing)quiet();app.classList.toggle("reading",id=="read");app.classList.toggle("onprofile",id=="me");if(id=="read"&&!$("text").childElementCount)load();app.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id==id));[...$("nav").children].forEach(b=>b.classList.toggle("on",b.dataset.id==(id=="comm"?"read":["groups","groupview","smallview","churches"].includes(id)?"feed":id)));
+let trail=[],here_="feed";
+const backHere=()=>{$("navback").hidden=!(["chats","notices","share"].includes(here_)||here_=="me"&&!!viewing&&viewing!=user?.id||here_=="feed"&&!$("finder").hidden)};
+$("navback").onclick=()=>{if(here_=="feed"&&!$("finder").hidden){finder(false);return backHere()}const to=trail.pop()||"feed";here_=to;page(to)};
+function page(id){if(authReady&&!user&&!OPEN_PAGES.includes(id))return welcome();if(id!=here_){trail.push(here_);trail=trail.slice(-20);here_=id}setTimeout(backHere);if(id=="chats"||id=="thread")seenChats();closePad();showSoon();if(id=="meet")showUpcoming();say("");$("settings").hidden=true;$("draftbar").hidden=id=="compose"||!hasDraft();if(id!="read"&&playing)quiet();app.classList.toggle("reading",id=="read");app.classList.toggle("onprofile",id=="me");if(id=="read"&&!$("text").childElementCount)load();app.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id==id));[...$("nav").children].forEach(b=>b.classList.toggle("on",b.dataset.id==(id=="comm"?"read":["groups","groupview","smallview","churches","church"].includes(id)?"feed":id)));
  if(id=="feed"){finder(false);feed()}if(id=="groups")listGroups();if(id=="chats")chats();if(id=="me")openProfile(user?.id)}
 bar($("nav"),[["meet","Meetings","M3 6h12v12H3zM15 10l6-3v10l-6-3"],["feed","Home","M3 11l9-8 9 8v10h-6v-6H9v6H3z"],["read","Read",book],["growth","Grow","M13 2L4 14h7l-1 8 9-12h-7z"],["me","Profile","M12 3a5 5 0 100 10 5 5 0 000-10zM4 21c0-8 16-8 16 0"]],page);
 [...$("nav").children].forEach(b=>b.classList.toggle("on",b.dataset.id=="feed"));
@@ -209,15 +248,18 @@ bar($("nav"),[["meet","Meetings","M3 6h12v12H3zM15 10l6-3v10l-6-3"],["feed","Hom
 const names="Genesis,Exodus,Leviticus,Numbers,Deuteronomy,Joshua,Judges,Ruth,1 Samuel,2 Samuel,1 Kings,2 Kings,1 Chronicles,2 Chronicles,Ezra,Nehemiah,Esther,Job,Psalms,Proverbs,Ecclesiastes,Song of Solomon,Isaiah,Jeremiah,Lamentations,Ezekiel,Daniel,Hosea,Joel,Amos,Obadiah,Jonah,Micah,Nahum,Habakkuk,Zephaniah,Haggai,Zechariah,Malachi,Matthew,Mark,Luke,John,Acts,Romans,1 Corinthians,2 Corinthians,Galatians,Ephesians,Philippians,Colossians,1 Thessalonians,2 Thessalonians,1 Timothy,2 Timothy,Titus,Philemon,Hebrews,James,1 Peter,2 Peter,1 John,2 John,3 John,Jude,Revelation".split(",");
 const codes="GEN EXO LEV NUM DEU JOS JDG RUT 1SA 2SA 1KI 2KI 1CH 2CH EZR NEH EST JOB PSA PRO ECC SNG ISA JER LAM EZK DAN HOS JOL AMO OBA JON MIC NAM HAB ZEP HAG ZEC MAL MAT MRK LUK JHN ACT ROM 1CO 2CO GAL EPH PHP COL 1TH 2TH 1TI 2TI TIT PHM HEB JAS 1PE 2PE 1JN 2JN 3JN JUD REV".split(" ");
 names.forEach(n=>$("bk").add(new Option(n,n)));$("bk").value="John";
+// Read reopens at the last chapter and translation
+if(db.last&&names.includes(db.last.bk)){$("bk").value=db.last.bk;$("ch").value=db.last.ch;if([...$("tr").options].some(o=>o.value==db.last.tr))$("tr").value=db.last.tr}
 const flat=c=>c.map(p=>typeof p=="string"?p:p.text||"").join(" ");
 async function get(p){const r=await fetch("https://bible.helloao.org/api/"+p);if(!r.ok)throw 0;return (await r.json()).chapter.content}
 let seq=0;
 const trName=()=>$("tr").selectedOptions[0].text;
 async function load(){const b=$("bk").value,c=+$("ch").value,mine=++seq;if(playing)quiet();
  $("refBtn").textContent=`${b} ${c}`;$("trBtn").textContent=trName();$("chead").textContent=`${b} ${c}`;$("text").textContent="Loading...";picked();
- try{const data=await get(`${$("tr").value}/${codes[names.indexOf(b)]}/${c}.json`);if(mine!=seq)return;db.books=[b,...(db.books||[]).filter(x=>x!=b)].slice(0,5);save();$("text").textContent="";
+ try{const data=await get(`${$("tr").value}/${codes[names.indexOf(b)]}/${c}.json`);if(mine!=seq)return;db.books=[b,...(db.books||[]).filter(x=>x!=b)].slice(0,5);db.last={bk:b,ch:c,tr:$("tr").value};const day=today();if(!(db.days||=[]).includes(day))db.days=[...db.days,day].slice(-400);save();$("text").textContent="";
  data.filter(x=>x.type=="verse").forEach(x=>{const ref=`${b} ${c}:${x.number}`,p=el("span","","v"+(db.hl[ref]?" hl-"+(db.hl[ref]==1?"y":db.hl[ref]):"")+(db.notes[ref]?" noted":""));p.append(el("sup",String(x.number)),flat(x.content));
-  p.dataset.ref=ref;p.dataset.t=flat(x.content);p.dataset.n=x.number;p.dataset.tr=trName();p.onclick=()=>{p.classList.toggle("sel");picked(p);if(p.classList.contains("sel"))p.scrollIntoView({block:"nearest"})};$("text").append(p," ")});picked()
+  p.dataset.ref=ref;p.dataset.t=flat(x.content);p.dataset.n=x.number;p.dataset.tr=trName();p.onclick=()=>{if(dropVerse(p))return;p.classList.toggle("sel");picked(p);if(p.classList.contains("sel"))p.scrollIntoView({block:"nearest"})};$("text").append(p," ")});picked()
+ if(!(b==names[65]&&c==22)){const on=el("button","Next chapter \u203a","full nextch");on.onclick=()=>{step(1);document.querySelector("#app main").scrollTop=0};$("text").append(on)}
  }catch(e){if(mine==seq)$("text").textContent="Could not load that chapter."}}
 $("go").onclick=load;
 const need=()=>[...app.querySelectorAll("#text .sel")];
@@ -230,6 +272,114 @@ $("done").onclick=()=>{need().forEach(p=>p.classList.remove("sel"));picked()};
 [["y","#facc15","Yellow"],["g","#4ade80","Green"],["b","#60a5fa","Blue"],["p","#f472b6","Pink"],["","transparent","Remove"]].forEach(([k,colour,label])=>{const d=el("button",k?"":"\u2715","dot");d.style.background=colour;d.setAttribute("aria-label",label+" highlight");
  d.onclick=()=>{if(!loggedIn())return;need().forEach(p=>{p.classList.remove("hl-y","hl-g","hl-b","hl-p");if(k){p.classList.add("hl-"+k);db.hl[p.dataset.ref]=k}else delete db.hl[p.dataset.ref]});save()};$("dots").append(d)});
 function notes(){$("mine").replaceChildren(...Object.entries(db.notes).map(([k,v])=>el("div",`${k}: ${v}`,"card")))}
+
+// Notes: a private notebook, laid out like a phone notes app and backed up to the account
+const FOLDERS=["Sermons","Devotions","Prayer","Other"];
+let pad={open:false,view:"list",tab:"All",find:"",cur:null,half:false};
+$("notesBtn").innerHTML=svg("M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h7");
+$("notesBtn").onclick=()=>{if(!loggedIn())return;need().forEach(p=>p.classList.remove("sel"));picked();pad={...pad,open:true,view:"list",find:"",half:false};claimNotes();drawPad();backup(true)};
+function closePad(){if(!pad.open)return;tidy();pad.open=false;$("npad").hidden=true;app.classList.remove("padhalf")}
+const myPages=()=>(db.pages||=[]).filter(n=>n.uid==user?.id);
+// Verse notes belong to whoever wrote them, even when two people log in on one phone
+const marks=()=>app.querySelectorAll("#text [data-ref]").forEach(p=>p.classList.toggle("noted",!!db.notes[p.dataset.ref]));
+function claimNotes(){if(!user||db.owner==user.id)return;
+ if(db.owner){(db.stash||={})[db.owner]={notes:db.notes,vinfo:db.vinfo,shared:db.shared};const mine=db.stash[user.id]||{};db.notes=mine.notes||{};db.vinfo=mine.vinfo||{};db.shared=mine.shared||{};delete db.stash[user.id]}
+ db.owner=user.id;store();marks()}
+let backingUp=false,again=false,backedUp="";
+function localNotes(){const out={};
+ for(const[ref,body]of Object.entries(db.notes)){const i=db.vinfo?.[ref]||{};out["v:"+ref]={at:i.at||1,data:{body,t:i.t||"",tr:i.tr||""}}}
+ for(const n of myPages()){if(!n.title.trim()&&!n.body.trim())continue;n.id||=Date.now().toString(36)+Math.random().toString(36).slice(2,8);out["p:"+n.id]={at:n.at||1,data:{title:n.title,body:n.body,folder:n.folder,dir:n.dir||"",pin:!!n.pin}}}
+ return out}
+const stamps=notes_=>JSON.stringify(Object.entries(notes_).map(([k,v])=>[k,v.at]).sort());
+function takeNote(key,row){const id=key.slice(2),d=row?.data;
+ if(key[0]=="v"){if(!row){delete db.notes[id];delete db.shared[id];return}db.notes[id]=d.body;(db.vinfo||={})[id]={t:d.t,tr:d.tr,at:row.at};return}
+ const old=myPages().find(n=>n.id==id);
+ if(!row){db.pages=db.pages.filter(n=>n!=old);return}
+ const fresh={id,uid:user.id,title:d.title||"",body:d.body||"",folder:d.folder||"Other",dir:d.dir||"",pin:!!d.pin,at:row.at};
+ old?Object.assign(old,fresh):db.pages.push(fresh)}
+// Newest change wins; a note deleted on one phone is deleted on the others
+async function backup(check_){
+ if(!sb||!user||db.owner!=user.id)return;if(backingUp){again=true;return}
+ const me=user.id,seen=(db.synced||={})[me]||{};
+ if(!check_&&stamps(localNotes())==stamps(Object.fromEntries(Object.entries(seen).map(([k,at])=>[k,{at}])))){backedUp="yes";return}
+ backingUp=true;
+ try{const rows=[];for(let from=0;;from+=1000){const r=await sb.from("private_notes").select("key,data,at,gone").eq("user_id",me).order("key").range(from,from+999);if(r.error)throw r.error;rows.push(...r.data);if(r.data.length<1000)break}
+  if(user?.id!=me||db.owner!=me)return;
+  const there=new Map(rows.map(r=>[r.key,r])),here=localNotes(),send=[],now={};let changed=false;
+  for(const key of new Set([...there.keys(),...Object.keys(here)])){const r=there.get(key),l=here[key],was=seen[key];
+   const push=x=>send.push({user_id:me,key,data:x.data,at:x.at,gone:!!x.gone}),take=x=>{takeNote(key,x);changed=true;if(x)now[key]=x.at};
+   if(!l){if(!r||r.gone)continue;if(was===undefined||r.at>was)take(r);else push({data:{},at:Date.now(),gone:true})}
+   else if(!r){push(l);now[key]=l.at}
+   else if(r.gone){if(l.at>r.at){push(l);now[key]=l.at}else take(null)}
+   else if(r.at>l.at)take(r);
+   else{if(l.at>r.at)push(l);now[key]=l.at}}
+  if(changed){store();marks();if(pad.open&&pad.view=="list")drawPad()}
+  if(send.length){const w=await sb.from("private_notes").upsert(send,{onConflict:"user_id,key"});if(w.error)throw w.error}
+  db.synced[me]=now;store();backedUp="yes"}
+ catch(e){backedUp=/private_notes/.test(e?.message||"")&&/exist|schema|find/.test(e.message)?"setup":"no"}
+ finally{backingUp=false;backupNote();if(again){again=false;backup(false)}}}
+function backupNote(){const line=$("npad").querySelector(".nback");if(line)line.textContent=backedUp=="setup"?"Saved on this phone. Run the notes backup setup in Supabase.":backedUp=="no"?"Saved on this phone. Backup will try again when you are online.":""}
+addEventListener("online",()=>backup(true));
+document.addEventListener("visibilitychange",()=>backup(document.visibilityState=="visible"));
+
+// A new note that was never written in is not kept
+function tidy(){const c=pad.cur;if(c?.page&&!c.page.title.trim()&&!c.page.body.trim())db.pages=db.pages.filter(n=>n!=c.page);save()}
+function allNotes(){const verses=Object.entries(db.notes).map(([ref,body])=>({ref,body,...(db.vinfo?.[ref]||{})}));
+ return[...verses,...myPages().map(n=>({page:n,body:n.body,at:n.at}))].sort((a,b)=>(b.at||0)-(a.at||0))}
+// Grouped by how recently each note changed, like a phone notes app
+function noteList(box){const q=pad.find.trim().toLowerCase(),lang=db.lang||"en";
+ const rows=allNotes().filter(n=>(!pad.dir||n.page?.dir==pad.dir)&&!q||[n.page?.title,n.ref,n.t,n.body].join(" ").toLowerCase().includes(q));
+ const midnight=new Date().setHours(0,0,0,0),groups=new Map();
+ for(const n of rows){const label=n.page?.pin?"Pinned":n.at>=midnight?"Today":n.at>=midnight-6048e5?"Previous 7 days":"Earlier";(groups.get(label)||groups.set(label,[]).get(label)).push(n)}
+ const order=[...groups].sort((a,b)=>(b[0]=="Pinned")-(a[0]=="Pinned"));
+ box.replaceChildren(...order.flatMap(([label,list])=>{const card=el("div","","ngroup");
+   card.append(...list.map(n=>{const b=el("button","","ncard"),line=el("span","","nline"),when=new Date(n.at||0),first=n.body.trim().split("\n")[0];
+    b.append(el("b",n.page?n.page.title.trim()||first:n.ref,n.page?"name":"nref name"));
+    line.append(el("span",n.at?n.at>=midnight?when.toLocaleTimeString(lang,{hour:"numeric",minute:"2-digit"}):when.toLocaleDateString(lang,{month:"short",day:"numeric"}):"","nwhen"),el("span",n.page&&!n.page.title.trim()?n.body.trim().slice(first.length).trim():n.body,"nbody name"));
+    b.append(line);b.onclick=()=>{pad.cur=n;pad.view="edit";drawPad()};return b}));
+   return[el("h4",label,"nsec"),card]}),...(rows.length?[]:[el("p",q?"No notes match.":"No notes yet. Tap + to start one.","meta nempty")]));
+ }
+function newNote(){const n={uid:user.id,title:"",body:"",folder:"Other",dir:pad.dir||"",at:Date.now()};(db.pages||=[]).push(n);pad.cur={page:n};pad.view="edit";drawPad()}
+function drawPad(){const box=$("npad"),reading=$("read").classList.contains("on");box.hidden=false;box.classList.toggle("half",pad.half);app.classList.toggle("padhalf",pad.half&&reading);
+ const head=el("div","","nhead"),button=(text,go,cls="link")=>{const b=el("button",text,cls);b.onclick=go;return b};
+ if(pad.view=="list"){const find=el("input","","nfind"),list=el("div","","nlist"),foot=el("div","","nfoot");
+  find.type="search";find.placeholder="Search notes";find.setAttribute("aria-label","Search notes");find.value=pad.find;find.oninput=()=>{pad.find=find.value;noteList(list)};
+  const plus=button("+",newNote,"nplus");plus.setAttribute("aria-label","New note");head.append(button("Done",closePad));foot.append(plus);
+  const dirs=[...new Set(myPages().map(n=>n.dir).filter(Boolean))].sort(),tabs=el("div","","ntabs");if(!dirs.includes(pad.dir))pad.dir="";
+  if(dirs.length)["",...dirs].forEach(d=>tabs.append(button(d||"All",()=>{pad.dir=d;drawPad()},"chip"+(d==(pad.dir||"")?" on":""))));
+  noteList(list);box.replaceChildren(head,el("h2","Notes","ntop"),find,tabs,el("p","","meta nback"),list,foot);return backupNote()}
+ const n=pad.cur,text=el("textarea"),tools=el("div","","ntools");if(n.page)n.body=n.page.body;text.value=n.body;text.setAttribute("aria-label","Note");
+ head.append(button("\u2039 Notes",()=>{tidy();pad.view="list";pad.half=false;drawPad()}),button(pad.half?"Full screen":"Read while writing",()=>{pad.half=!pad.half;drawPad()}),button("Done",closePad));
+ const write=()=>{n.body=text.value;if(n.page){n.page.body=n.body;n.page.at=Date.now()}else{if(n.body.trim())db.notes[n.ref]=n.body;else delete db.notes[n.ref];delete db.shared[n.ref];
+    (db.vinfo||={})[n.ref]={...db.vinfo[n.ref],at:Date.now()};app.querySelector(`#text [data-ref="${n.ref}"]`)?.classList.toggle("noted",!!n.body.trim())}save()};
+ const refs=el("div","","nrefs"),showRefs=()=>{const found=[...new Set(text.value.match(new RegExp(refPattern(),"g"))||[])].filter(r=>r!=n.ref);refs.replaceChildren(...found.map(r=>button(r,()=>openPassage(r),"link mini")))};showRefs();
+ text.oninput=()=>{write();showRefs()};
+ const top=[];
+ if(n.page){const title=el("input","","ntitle");title.placeholder="Title";title.maxLength=120;title.setAttribute("aria-label","Title");title.value=n.page.title;title.oninput=()=>{n.page.title=title.value;n.page.at=Date.now();save()};top.push(title);
+  tools.append(button("\u2022 List",()=>{const at=text.value.lastIndexOf("\n",text.selectionStart-1)+1;text.setRangeText("\u2022 ",at,at,"preserve");if(text.selectionStart==at)text.selectionStart=text.selectionEnd=at+2;text.focus();write()}),
+   button(n.page.pin?"Unpin":"Pin",()=>{n.page.pin=!n.page.pin;n.page.at=Date.now();save();drawPad()}),button(n.page.dir||"Folder",()=>pickFolder(n.page)),
+   ...(pad.half?[el("span","Tap a verse to add it.","meta")]:[]));
+  text.onkeydown=e=>{if(e.key!="Enter")return;const line=text.value.slice(0,text.selectionStart).split("\n").pop();if(line.startsWith("\u2022 ")&&line.length>2){e.preventDefault();text.setRangeText("\n\u2022 ",text.selectionStart,text.selectionEnd,"end");write()}}}
+ else{top.push(el("h3",n.ref,"nref name"));if(n.t)top.push(el("p",n.t+(n.tr?" ("+n.tr+")":""),"nverse vtext"));
+  tools.append(button("Read passage",()=>openPassage(n.ref)))}
+ const remove=button("Delete",()=>{if(!remove.dataset.arm){remove.dataset.arm=1;remove.textContent="Tap again to delete";return}
+   if(n.page)db.pages=db.pages.filter(x=>x!=n.page);else{delete db.notes[n.ref];delete db.shared[n.ref];app.querySelector(`#text [data-ref="${n.ref}"]`)?.classList.remove("noted")}
+   save();pad.cur=null;pad.view="list";pad.half=false;drawPad()});
+ const share=button("Share what God showed you",()=>sharePad(n),"main full");
+ box.replaceChildren(head,...top,text,refs,tools,share,remove)}
+function pickFolder(note){const set=name=>{note.dir=name;note.at=Date.now();save();shut();drawPad()},dirs=[...new Set(myPages().map(n=>n.dir).filter(Boolean))].sort();
+ sheet("Folder",[...dirs.map(d=>[d,()=>set(d),d==note.dir]),["No folder",()=>set(""),!note.dir]]);
+ const name=el("input","","wide");name.maxLength=30;name.placeholder="New folder name";name.setAttribute("aria-label","New folder name");
+ const add=el("button","Add folder","main full");add.onclick=()=>{if(name.value.trim())set(name.value.trim())};$("sheet").append(name,add)}
+function sharePad(n){const body=text_=>text_.trim();if(!body(n.body))return say("Write a note first.");
+ if(!n.page){closePad();return openShare({ref:n.ref,text:n.t||"",tr:n.tr||""},body(n.body),true)}
+ const words=[n.page.title.trim(),body(n.body)].filter(Boolean).join("\n\n");closePad();compose();const post=$("post");post.value=(post.value.trim()?post.value+"\n\n":"")+words;post.value=post.value.slice(0,2000);post.dispatchEvent(new Event("input",{bubbles:true}))}
+function openPassage(ref){const m=ref.match(/^(.+) (\d+):\d+/);closePad();if(!m)return;$("bk").value=m[1];$("ch").value=m[2];page("read");load().then(()=>app.querySelector(`#text [data-ref="${ref}"]`)?.scrollIntoView({block:"center"}))}
+// While writing beside the Bible, a tapped verse goes into the note
+function dropVerse(p){if(!(pad.open&&pad.half&&pad.view=="edit"&&pad.cur?.page))return false;const n=pad.cur.page,line=`${p.dataset.ref} (${p.dataset.tr}) \u201c${p.dataset.t.trim()}\u201d`;
+ n.body=(n.body?n.body.replace(/\n*$/,"\n\n"):"")+line+"\n";n.at=Date.now();save();drawPad();const t=$("npad").querySelector("textarea");t.scrollTop=t.scrollHeight;return true}
+// Keep the panel above the phone keyboard
+window.visualViewport?.addEventListener("resize",()=>{const v=visualViewport,gap=Math.max(0,innerHeight-v.height-v.offsetTop);app.style.setProperty("--kb",gap+"px");app.style.setProperty("--vh",v.height+"px")});
 
 // Supabase: accounts, posts, comments, likes
 let sb=null,user=null;
@@ -275,17 +425,21 @@ const opened=new Set();
 function act(kind,label,text,cls){const b=el("button","",cls||"");b.innerHTML=svg(icons[kind]);b.append(String(text));b.setAttribute("aria-label",label);return b}
 function nameLine(p){const line=el("div"),who=el("button",p.profiles?.display_name||p.profiles?.username||"Member","name");who.onclick=()=>{page("me");openProfile(p.user_id)};
  line.append(who,el("span"," @"+(p.profiles?.username||"member")+" · "+ago(p.created_at),"meta"));return line}
-function tagged(text){const line=el("p");String(text||"").split(/(@[A-Za-z0-9_.]*[A-Za-z0-9_])/).forEach((part,i)=>{if(!(i%2))return line.append(part);const b=el("button",part,"link mini");
+const refPattern=()=>"\\b(?:"+[...names].sort((a,b)=>b.length-a.length).join("|")+") \\d{1,3}:\\d{1,3}(?:[-\u2013]\\d{1,3})?";
+function tagged(text){const line=el("p");String(text||"").split(new RegExp("(@[A-Za-z0-9_.]*[A-Za-z0-9_]|"+refPattern()+")")).forEach((part,i)=>{if(!(i%2))return line.append(part);const b=el("button",part,"link mini");
+ if(part[0]!="@"){b.onclick=()=>jump(part);return line.append(b)}
  b.onclick=async()=>{const r=await sb.from("profiles").select("id").eq("username",part.slice(1)).maybeSingle();if(!r.data)return say("No account called "+part+".");page("me");openProfile(r.data.id)};line.append(b)});return line}
 function content(p){const box=el("div");box.append(tagged(p.body));
  if(p.verse_ref){if(findRef(p.verse_ref)&&!String(p.body).includes("\n"+p.verse_ref+" ("))box.append(verseBox(p.verse_ref));else{const tag=el("button",p.verse_ref,"link");tag.onclick=()=>jump(p.verse_ref);box.append(tag)}}
  const urls=String(p.image_url||"").split(/\s+/).filter(Boolean),set=el("div","",urls.length>1?"slides":"");
  urls.forEach((url,i)=>{const m=el("img","","shot");m.src=url;m.alt=urls.length>1?"Photo "+(i+1)+" of "+urls.length:"Photo shared with this post";set.append(m)});
  if(urls.length){box.append(set);if(urls.length>1)box.append(el("p","Swipe to see all "+urls.length+" photos","meta"))}return box}
+async function dropPhotos(p){if(p.user_id!=user.id)return;const mine=String(p.image_url||"").split(/\s+/).map(u=>u.split("/object/public/posts/")[1]||"").filter(f=>f.startsWith(user.id+"/"));
+ if(mine.length)try{await sb.storage.from("posts").remove(mine)}catch{}}
 function card(p,redraw,admin,by){const row=el("div","","tw"),body=el("div","","body");
  if(by)body.append(el("div",by+" reposted","meta"));
  const head=el("div","","head");head.append(nameLine(p));
- if(user&&(user.id==p.user_id||admin)){const del=el("button","Delete","link");del.onclick=async()=>{if(!del.dataset.arm){del.dataset.arm=1;del.textContent="Tap again to delete";return}check(await sb.from("posts").delete().eq("id",p.id));redraw()};head.append(del)}
+ if(user&&(user.id==p.user_id||admin)){const del=el("button","Delete","link");del.onclick=async()=>{if(!del.dataset.arm){del.dataset.arm=1;del.textContent="Tap again to delete";return}check(await sb.from("posts").delete().eq("id",p.id));await dropPhotos(p);redraw()};head.append(del)}
  if(!user||user.id!=p.user_id){const on=followed.has(p.user_id),f=el("button",on?"Following":"Follow",on?"follow":"follow main");
   f.onclick=async()=>{if(!loggedIn())return;f.disabled=true;check(on?await sb.from("follows").delete().match({follower_id:user.id,following_id:p.user_id}):await sb.from("follows").insert({following_id:p.user_id}));redraw()};head.append(f)}
  body.append(head,content(p));
@@ -304,8 +458,9 @@ function card(p,redraw,admin,by){const row=el("div","","tw"),body=el("div","","b
  menu.append(plain,quote);acts.append(reply,...(p.small_id?[]:[re]),like,send);
  const input=el("input","","wide"),add=el("button","Reply");input.placeholder="Write a reply";
  add.onclick=async()=>{if(!loggedIn()||!input.value.trim())return;opened.add(p.id);check(await sb.from("comments").insert({post_id:p.id,body:input.value.trim()}));redraw()};
- thread.append(...p.comments.map(m=>{const line=el("p","@"+(m.profiles?.username||"member")+": "+m.body);
-  if(!user||user.id!=m.user_id){const flag=el("button","Report","link mini");flag.onclick=()=>report("comment",m.id,m.user_id);line.append(flag)}return line}),input,add);
+ thread.append(...p.comments.map(m=>{const line=tagged("@"+(m.profiles?.username||"member")+": "+m.body);
+  if(!user||user.id!=m.user_id){const flag=el("button","Report","link mini"),stop=el("button","Block","link mini");flag.onclick=()=>report("comment",m.id,m.user_id);stop.onclick=()=>block(m.user_id,redraw);line.append(flag,stop)}
+  else line.append(sure("Delete","link mini",async()=>{opened.add(p.id);check(await sb.from("comments").delete().match({id:m.id}));redraw()}));return line}),input,add);
  if(!user||user.id!=p.user_id){const flag=el("button","Report","link mini"),stop=el("button","Block","link mini"),safety=el("div");
   flag.onclick=()=>report("post",p.id,p.user_id);stop.onclick=()=>block(p.user_id,redraw);safety.append(flag,stop);thread.append(safety)}
  body.append(acts,menu,thread);const photo=face(p.profiles);photo.onclick=()=>{page("me");openProfile(p.user_id)};row.append(photo,body);return row}
@@ -349,12 +504,14 @@ function compose(g,q){if(!user){page("me");return say("Log in to post.")}
  $("cface").replaceChildren(face(null));$("cname").textContent="You";sb.from("profiles").select("username,avatar_url").eq("id",user.id).maybeSingle().then(r=>{if(r.data){$("cface").replaceChildren(face(r.data));$("cname").textContent=r.data.username||"You"}})}
 $("add").onclick=()=>compose(null);
 const counted=()=>$("count").textContent=$("post").value.length+" / 2000";
-$("post").oninput=counted;
+const keepDraft=()=>{if(drafting&&user&&!group&&!quoting){const t=$("post").value;db.draft=t.trim()?{uid:user.id,body:t}:null;save()}};
+$("post").oninput=()=>{counted();keepDraft()};
+function restoreDraft(){const d=db.draft;if(d&&user&&d.uid==user.id&&!$("post").value){$("post").value=d.body;drafting=true;counted();$("draftbar").hidden=false}}
 $("tverse").onclick=()=>{$("vpick").hidden=!$("vpick").hidden;if(!$("vpick").hidden)$("pref").focus()};
 $("ttag").onclick=async()=>{if(!loggedIn())return;
  const d=check(await sb.from("follows").select("p:profiles!follows_following_id_fkey(username)").eq("follower_id",user.id)).map(x=>x.p?.username).filter(n=>n&&/^[A-Za-z0-9_.]*[A-Za-z0-9_]$/.test(n));
  sheet("Tag someone you follow",d.length?d.map(n=>["@"+n,()=>{shut();const t=$("post"),at=t.selectionStart;t.setRangeText((at&&!/\s$/.test(t.value.slice(0,at))?" ":"")+"@"+n+" ",at,t.selectionEnd,"end");counted();t.focus()}]):[["Follow someone first, then you can tag them.",shut]])};
-$("nope").onclick=()=>{drafting=false;shots=[];return group?(group.small?openSmall(group.small):openGroup(group.id)):page("feed")};
+$("nope").onclick=()=>{drafting=false;db.draft=null;save();shots=[];return group?(group.small?openSmall(group.small):openGroup(group.id)):page("feed")};
 function showShots(){const set=el("div","","thumbs");shots.forEach(blob=>{const item=el("div"),m=el("img"),gone=el("button","\u00d7","x");m.src=URL.createObjectURL(blob);m.alt="";gone.setAttribute("aria-label","Remove photo");gone.onclick=()=>{shots=shots.filter(x=>x!==blob);showShots()};item.append(m,gone);set.append(item)});$("pprev").replaceChildren(...(shots.length?[set]:[]))}
 $("pimg").onchange=async()=>{const files=[...$("pimg").files];$("pimg").value="";say("");
  for(const file of files){if(shots.length>=4){say("A post can have up to 4 photos.");break}
@@ -375,7 +532,7 @@ $("pub").onclick=async()=>{let body=$("post").value.trim();if(!loggedIn())return
   if(shots.length){const store=sb.storage.from("posts"),urls=[],stamp=Date.now();
    for(const [i,file] of shots.entries()){const path=user.id+"/"+stamp+"-"+i+".jpg";check(await store.upload(path,file,{contentType:"image/jpeg"}));urls.push(store.getPublicUrl(path).data.publicUrl)}
    row.image_url=urls.join(" ")}
-  check(await sb.from("posts").insert(row));$("post").value="";$("pref").value="";shots=[];drafting=false;
+  check(await sb.from("posts").insert(row));$("post").value="";$("pref").value="";shots=[];drafting=false;db.draft=null;save();
   if(group)group.small?openSmall(group.small):openGroup(group.id);else page("feed")
  }finally{$("pub").disabled=false}};
 async function resize(file,max){const img=await createImageBitmap(file),k=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
@@ -420,7 +577,7 @@ function draw(){const c=document.createElement("canvas");c.width=c.height=1080;c
  g.font="bold 38px sans-serif";g.fillText(verse.ref+" ("+verse.tr+")",540,950);g.font="24px sans-serif";g.fillText("BIBLIGRAM",540,1015);return c}
 function preview(){const c=draw();if(c)$("scard").src=c.toDataURL("image/jpeg",.9);return c}
 // one screen: a big preview, your thought, then the pictures
-function chosen(){$("scard").style.display=look>=0?"block":"none";$("ssave").style.display=look>=0?"":"none";$("snone").style.display=look<0&&!sshot?"":"none";
+function chosen(){$("scard").style.display=look>=0?"block":"none";$("ssave").style.display=look>=0?"":"none";$("ssend").style.display=look>=0&&navigator.canShare?"":"none";$("snone").style.display=look<0&&!sshot?"":"none";
  $("nopic").classList.toggle("on",look<0&&!sshot);$("myphoto").classList.toggle("on",!!sshot);[...$("swatches").children].forEach((b,i)=>b.classList.toggle("on",i==look));if(look>=0)preview()}
 looks.forEach(([name,,paint],i)=>{const b=el("button"),c=el("canvas"),g=c.getContext("2d");c.width=c.height=160;g.scale(160/1080,160/1080);paint(g);b.append(c);b.title=name;b.setAttribute("aria-label",name);
  b.onclick=()=>{const was=look;look=i;if(!draw()){look=was;return say("This passage is too long for a picture card, but you can still post it.")}say("");dropShot();chosen()};$("swatches").append(b)});
@@ -434,6 +591,8 @@ function openShare(v,thought,note){verse=v;fromNote=note;cardNote=note?thought:"
  look=-1;dropShot();chosen()}
 $("sthought").oninput=()=>{if(fromNote){cardNote=$("sthought").value;if(look>=0)preview()}};
 $("sback").onclick=()=>page("read");
+$("ssend").onclick=async()=>{const data=atob($("scard").src.split(",")[1]||""),bytes=Uint8Array.from(data,c=>c.charCodeAt(0)),file=new File([bytes],verse.ref.replace(/\W+/g,"-")+".jpg",{type:"image/jpeg"});
+ try{if(!navigator.canShare({files:[file]}))throw 0;await navigator.share({files:[file]})}catch(e){if(e?.name!="AbortError")say("Use Save picture to my phone instead.")}};
 $("ssave").onclick=()=>{const a=el("a");a.href=$("scard").src;a.download=verse.ref.replace(/\W+/g,"-")+".jpg";document.body.append(a);a.click();a.remove();say("If nothing downloads, right-click or press and hold the picture to save it.")};
 async function sharePost(withCard){if(!loggedIn())return;const body=$("sthought").value.trim();if(!body)return say("Add a thought first.");
  $("slink").disabled=true;
@@ -469,13 +628,14 @@ async function findPeople(){const mine=++finding,typed=$("psearch").value.trim()
  if(!t&&list.length)box.prepend(el("p","Suggested people","meta"));
  if(!list.length)box.textContent=t?"No one found by that name.":"Type a name or username."}
 $("psearch").oninput=()=>{clearTimeout(timer);timer=setTimeout(findPeople,250)};
-function finder(show){$("finder").hidden=!show;$("posts").hidden=show;$("feedtabs").hidden=show;if(show){$("psearch").value="";findPeople();$("psearch").focus()}}
+function finder(show){setTimeout(backHere);$("finder").hidden=!show;$("posts").hidden=show;$("feedtabs").hidden=show;if(show){$("psearch").value="";findPeople();$("psearch").focus()}}
 $("searchBtn").onclick=()=>{const show=!$("feed").classList.contains("on")||$("finder").hidden;page("feed");finder(show)};
 $("searchBtn").innerHTML=svg("M11 4a7 7 0 100 14 7 7 0 000-14zM16 16l5 5");
 // Commentary and Growth
-$("commBtn").onclick=()=>page("comm");$("cback").onclick=()=>page("read");
+$("cback").onclick=()=>page("read");
 ["Church history","Foundational Christianity","Prayer","Healing and deliverance","Gifts of the Spirit","The prophetic"].forEach(t=>{const b=el("button",t,"item");
- b.onclick=()=>sheet(t,[["No materials yet. Sermons and readings will appear here with each teacher's name and bio.",shut]]);$("topics").append(b)});
+ b.onclick=()=>sheet(t,[["No materials yet. Sermons and readings will appear here with each teacher's name and bio.",shut]]);const row=el("div","","topic"),star=el("button","","bm");star.setAttribute("aria-label","Bookmark "+t);
+ const paint=()=>{const on=(db.marks||[]).includes(t);star.textContent=on?"\u2605":"\u2606";row.style.order=on?-1:0};star.onclick=()=>{db.marks=(db.marks||[]).includes(t)?db.marks.filter(x=>x!=t):[...(db.marks||[]),t];save();paint()};paint();row.append(b,star);$("topics").append(row)});
 // Verse study: every source is the Free Use Bible API
 const cache={};
 function api(path){return cache[path]||(cache[path]=fetch("https://bible.helloao.org/api/"+path).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete cache[path];throw e}))}
@@ -602,20 +762,20 @@ async function commentTab(at){const works=await fullWorks(),pick=el("select"),ou
   if(who==pick.value)out.replaceChildren(...items)};
  pick.onchange=()=>{picked_=pick.value;fill()};fill();
  return[pick,credit(`${works.length} commentaries, served by the Free Use Bible API.`),out]}
-async function notesTab(at){const t=el("textarea"),b=el("button","Save my note"),list=el("div");
- const share=el("button","Share note"),tag=el("p",db.shared[at.ref]?"Shared":"","meta"),verseEl=focus;
- t.rows=3;t.placeholder="My private note";t.value=db.notes[at.ref]||"";
- const keep=()=>{const v=t.value.trim();if(v!=(db.notes[at.ref]||"")){delete db.shared[at.ref];tag.textContent=""}if(v)db.notes[at.ref]=v;else delete db.notes[at.ref];verseEl.classList.toggle("noted",!!v);save()};
+async function notesTab(at){const t=el("textarea"),b=el("button","Save my note");
+ const share=el("button","Share what God showed you","main"),tag=el("p",db.shared[at.ref]?"Shared":"","meta"),verseEl=focus;
+ t.rows=3;t.setAttribute("aria-label","My private note");t.value=db.notes[at.ref]||"";
+ const keep=()=>{const v=t.value.trim();if(v!=(db.notes[at.ref]||"")){delete db.shared[at.ref];tag.textContent=""}if(v){db.notes[at.ref]=v;(db.vinfo||={})[at.ref]={t:verseEl.dataset.t,tr:verseEl.dataset.tr,at:Date.now()}}else delete db.notes[at.ref];verseEl.classList.toggle("noted",!!v);save()};
  b.onclick=()=>{if(!loggedIn())return;keep();b.textContent="Saved"};
  share.onclick=()=>{if(!loggedIn())return;keep();if(!t.value.trim()){tag.textContent="Write a note first.";return}
   openShare({ref:at.ref,text:verseEl.dataset.t,tr:verseEl.dataset.tr},t.value.trim(),true)};
- const load=async()=>{if(!sb){list.textContent="Community is not available right now.";return}
-  if(!user){list.textContent="Log in to see what others have shared.";return}
-  list.textContent="Loading...";try{const d=await fetchPosts(main(query()).eq("verse_ref",at.ref));list.replaceChildren(...d.map(p=>card(p,load)));if(!d.length)list.textContent="No revelations on this verse yet. Be the first."}catch(e){list.textContent="Could not load revelations."}};
- load();return[t,b,share,tag,el("h3","Community revelations"),list]}
+ const gone=el("button","Delete note","link");gone.onclick=()=>{if(!loggedIn())return;if(!gone.dataset.arm){gone.dataset.arm=1;gone.textContent="Tap again to delete";return}
+  t.value="";keep();delete db.shared[at.ref];save();b.textContent="Save my note";delete gone.dataset.arm;gone.textContent="Delete note";gone.hidden=true};
+ gone.hidden=!db.notes[at.ref];b.addEventListener("click",()=>{gone.hidden=!db.notes[at.ref]});
+ return[t,b,share,gone,tag]}
 async function panel(){const at=where(focus.dataset.ref),mine=++drawn,pane=$("pane");
  $("vtabs").replaceChildren(...[["c","Commentary"],["w",at.old?"Hebrew":"Greek"],["h","Context"],["x","Cross-refs"],["n","Notes"]].map(([k,label])=>{const b=el("button",label,k==vtab?"on":"");b.onclick=()=>{vtab=vtab==k?"":k;panel()};return b}));
- $("tray").classList.toggle("tall",vtab=="h"||vtab=="w");
+ $("tray").classList.toggle("tall",vtab=="h"||vtab=="w");$("shb").hidden=vtab=="n";
  pane.replaceChildren();if(!vtab)return;
  pane.textContent="Loading...";
  try{const items=await({c:commentTab,w:words,h:history,x:crossrefs,n:notesTab})[vtab](at);if(mine==drawn)pane.replaceChildren(...items)}
@@ -650,7 +810,7 @@ async function notices(){const box=$("notices"),title=el("h3","Notifications");b
  await loadBlocked();const list=check(await sb.from("notifications").select("*").eq("user_id",user.id).order("created_at",{ascending:false}).limit(50)).filter(n=>!blocked.has(n.actor_id));
  const ids=[...new Set(list.map(n=>n.actor_id).filter(Boolean))],who=ids.length?check(await sb.from("profiles").select("id,username").in("id",ids)):[];
  const go={follow:n=>{page("me");openProfile(n.actor_id)},message:()=>page("chats"),announcement:n=>openGroup(n.ref),request:n=>openGroup(n.ref,"Members"),smallrequest:n=>openSmall(n.ref),approved:n=>openGroup(n.ref),comments:()=>page("me"),likes:()=>page("me")};
- box.replaceChildren(title,...list.map(n=>{const b=el("button",(who.find(p=>p.id==n.actor_id)?.username||"Someone")+" "+(WORDS[n.kind]||"did something"),"card notice"+(n.seen?"":" new"));b.append(el("span"," \u00b7 "+ago(n.created_at),"meta"));b.onclick=()=>go[n.kind]?.(n);return b}),...(list.length?[]:[el("p","Nothing new yet.","meta")]));
+ box.replaceChildren(title,...list.map(n=>{const b=el("button",(who.find(p=>p.id==n.actor_id)?.username||"Someone")+" "+(WORDS[n.kind]||"did something"),"card notice"+(n.seen?"":" new"));b.append(el("span"," \u00b7 "+ago(n.created_at),"meta"));b.onclick=()=>go[n.kind]?.(n);return b}),...(list.length?[sure("Clear all","link",async()=>{check(await sb.from("notifications").delete().eq("user_id",user.id));badge(0);notices()},"Tap again to clear")]:[el("p","Nothing new yet.","meta")]));
  await sb.from("notifications").update({seen:true}).eq("user_id",user.id).eq("seen",false);badge(0)}
 $("bell").onclick=()=>{page("notices");notices()};badge(0);
 setInterval(()=>{if(!document.hidden)countNotices()},60000);
@@ -680,6 +840,8 @@ const openTo=g=>({"":"Open: anyone can join",approval:"Private: a leader approve
 const shortAccess=g=>({"":"Open",approval:"Private",invite:"Invite only"})[access(g)];
 const PURPOSES=["Bible study","Prayer","Church meeting","Mentorship","Other"];
 const btn=(label,cls,fn)=>{const b=el("button",label,cls);b.onclick=async()=>{if(!loggedIn())return;b.disabled=true;try{await fn()}finally{b.disabled=false}};return b};
+// Anything that cannot be undone takes two taps
+const sure=(label,cls,fn,again="Tap again to delete")=>{const b=btn(label,cls,async()=>{if(!b.dataset.arm){b.dataset.arm=1;b.textContent=again;return}await fn()});return b};
 function accessPick(value){const s=el("select","","wide");s.setAttribute("aria-label","Who can join");s.append(new Option("Open: anyone can join",""),new Option("Private: a leader approves each person","approval"),new Option("Invite only: you need a code","invite"));s.value=value;return s}
 async function useCode(input){const code=input.value.trim();if(!code)return say("Type the code first.");const r=await sb.rpc("join_with_code",{c:code});if(r.error)return say(r.error.message);
  const at=r.data;at.small_id?openSmall(at.small_id):openGroup(at.group_id)}
@@ -691,15 +853,21 @@ async function inviteBox(group_id,small_id,redraw){let q=sb.from("invite_codes")
  box.append(el("b","Invite code"),el("p",have.code,"bigcode"),el("p","Anyone with this code can join, so share it only with people you want in.","meta"),
   btn("Copy invite","link mini",async()=>{try{await navigator.clipboard.writeText(invite(have.code));say("Copied. Paste it into a text message.")}catch(e){say("Press and hold the code to copy it.")}}),btn("Make a new code","link mini",make));return box}
 // Prayer requests
-async function prayerTab(id,runs,redraw){const list=check(await sb.from("prayers").select("id,body,user_id,profiles!prayers_user_id_fkey(username)").eq("small_id",id).order("created_at",{ascending:false}).limit(50)).filter(x=>!blocked.has(x.user_id));
+async function prayerTab(id,runs,redraw){const list=check(await sb.from("prayers").select("*,profiles!prayers_user_id_fkey(username)").eq("small_id",id).order("created_at",{ascending:false}).limit(50)).filter(x=>!blocked.has(x.user_id));
  const done=list.length?check(await sb.from("prayed").select("prayer_id,user_id").in("prayer_id",list.map(x=>x.id))):[];
  const form=el("div","","card"),text=el("textarea","","wide");text.rows=2;text.maxLength=1000;text.placeholder="What can the group pray for?";text.setAttribute("aria-label","Prayer request");
- form.append(text,btn("Ask for prayer","main",async()=>{if(!text.value.trim())return say("Write your request first.");check(await sb.from("prayers").insert({small_id:id,body:text.value.trim()}));redraw()}));
+ const who_=el("select");who_.setAttribute("aria-label","Who can see it");who_.append(new Option("Whole group","all"),new Option("Only leaders","leaders"));
+ form.append(text,who_,el("p","Leaders can read every request here. Do not write anything you would not want them to see.","meta"),btn("Ask for prayer","main",async()=>{if(!text.value.trim())return say("Write your request first.");
+  const row={small_id:id,body:text.value.trim()};if(who_.value=="leaders")row.leaders_only=true;const a=await sb.from("prayers").insert(row);if(a.error)return say(/leaders_only/.test(a.error.message)?"Leaders-only needs the latest setup in Supabase. Nothing was posted.":a.error.message);redraw()}));
  return[form,...list.map(x=>{const card=el("div","","card"),who=done.filter(d=>d.prayer_id==x.id),mine=who.some(d=>d.user_id==user.id),row=el("div","","head");
   row.append(btn(mine?"\u2713 I prayed":"I prayed",mine?"mini":"main mini",async()=>{check(mine?await sb.from("prayed").delete().match({prayer_id:x.id,user_id:user.id}):await sb.from("prayed").insert({prayer_id:x.id}));redraw()}),el("span",who.length+" prayed","meta"));
-  if(x.user_id==user.id||runs)row.append(btn("Remove","link mini",async()=>{check(await sb.from("prayers").delete().match({id:x.id}));redraw()}));
-  if(x.user_id!=user.id)row.append(btn("Report","link mini",async()=>report("prayer",x.id,x.user_id)));
-  card.append(el("b",x.profiles?.username||"Member"),el("p",x.body),row);return card}),...(list.length?[]:[el("p","No prayer requests yet.","meta")])]}
+  if(x.user_id==user.id||runs)row.append(sure("Remove","link mini",async()=>{check(await sb.from("prayers").delete().match({id:x.id}));redraw()},"Tap again to remove"));
+  if(x.user_id!=user.id)row.append(btn("Report","link mini",async()=>report("prayer",x.id,x.user_id)),btn("Block","link mini",async()=>block(x.user_id,redraw)));
+  card.append(el("b",x.profiles?.username||"Member"));if(x.leaders_only)card.append(el("div","Only leaders","meta"));card.append(el("p",x.body));
+  if(x.answered_at){card.append(el("b","\u2713 Answered","tick"));if(x.answer)card.append(el("p",x.answer))}
+  else if(x.user_id==user.id){const open=el("button","Mark answered","link mini");open.onclick=()=>{const note=el("input","","wide");note.maxLength=300;note.placeholder="What did God do? (optional)";note.setAttribute("aria-label","Answer note");
+     open.replaceWith(note,btn("Save","main mini",async()=>{const a=await sb.from("prayers").update({answered_at:new Date().toISOString(),answer:note.value.trim()}).eq("id",x.id);if(a.error)return say(/answer/.test(a.error.message)?"Answered needs the latest setup in Supabase.":a.error.message);redraw()}))};row.append(open)}
+  card.append(row);return card}),...(list.length?[]:[el("p","No prayer requests yet.","meta")])]}
 // Optional reading plan: one chapter a day
 async function planTab(id,runs,members,redraw){const plan=check(await sb.from("plans").select("*").eq("small_id",id))[0],out=[],day=today();
  if(plan){const i=names.indexOf(plan.book),n=Math.round((new Date(day)-new Date(plan.start_day))/864e5)+1,total=chapters[i];
@@ -742,6 +910,7 @@ async function joinButton(table,g,group_id,small_id,redraw){
  let asked=null;if(user){let q=sb.from("join_requests").select("id").match({group_id,user_id:user.id});q=small_id?q.eq("small_id",small_id):q.is("small_id",null);asked=check(await q)[0]}
  return asked?btn("Request sent. Tap to cancel","full",async()=>{check(await sb.from("join_requests").delete().match({id:asked.id}));redraw()}):
   btn("Ask to join","main full",async()=>{check(await sb.from("join_requests").insert(small_id?{group_id,small_id}:{group_id}));say("Sent. A leader will look at it.");redraw()})}
+function remover(label,name,warning,go,after){return btn(label,"link danger full",async()=>{sheet(label+"?",[["Yes, delete it",async()=>{shut();const r=await go();if(r.error)return say(/find the function|does not exist/.test(r.error.message)?"Run the delete setup in Supabase first.":r.error.message);say("Deleted.");after()}],["Cancel",shut]]);$("sheet").querySelector("h3").after(el("p",name,"name"),el("p",warning,"meta"))})}
 async function openGroup(id,tab){page("groupview");const box=$("groupview");box.replaceChildren();
  const g=check(await sb.from("groups").select("*").eq("id",id).single());
  const members=check(await sb.from("group_members").select("user_id, profiles!group_members_user_id_fkey(username)").eq("group_id",id));
@@ -755,7 +924,7 @@ async function openGroup(id,tab){page("groupview");const box=$("groupview");box.
  const views={Posts:async()=>{let q=query().eq("group_id",id);if(hasSmall)q=q.is("small_id",null);const posts=await fetchPosts(q);
    const write=joined?[btn("Write in this community","main full",async()=>compose(g))]:[];
    return[...await pins(id,leads&&hasSmall,()=>redraw("Posts")),...write,...posts.map(p=>card(p,()=>redraw("Posts"),owner)),...(posts.length?[]:[el("p","No posts yet.","meta")])]},
-  Meetings:async()=>joined?meetingsFor(id,null,leads,()=>redraw("Meetings")):[el("p","Join the community to see its meetings.")],
+  Meetings:async()=>joined?[...await communityRoom(g),...await meetingsFor(id,null,leads,()=>redraw("Meetings"))]:[el("p","Join the community to see its meetings.")],
   "Small groups":async()=>{if(!hasSmall)return[el("p",needSmall)];if(!joined)return[el("p","Join the community to see its small groups.")];
    const list=check(await sb.from("small_groups").select("*").eq("group_id",id).order("name"));
    const out=list.map(s=>{const b=el("button",s.name,"card full comm");b.append(el("span",(s.purpose||"Bible study")+" \u00b7 "+shortAccess(s)+(s.about?" \u00b7 "+s.about:""),"meta"));b.onclick=()=>openSmall(s.id);return b});
@@ -772,8 +941,9 @@ async function openGroup(id,tab){page("groupview");const box=$("groupview");box.
    out.push(el("h3","Members: "+members.length),...members.map(m=>{const lead=leaders.includes(m.user_id),row=el("div","","head");
     row.append(el("span",(m.profiles?.username||"Member")+(m.user_id==g.owner_id?" \u00b7 Owner":lead?" \u00b7 Leader":"")));
     if(owner&&m.user_id!=user.id){if(hasSmall)row.append(btn(lead?"Remove leader":"Make leader","link",async()=>{check(lead?await sb.from("community_leaders").delete().match({group_id:id,user_id:m.user_id}):await sb.from("community_leaders").insert({group_id:id,user_id:m.user_id}));redraw("Members")}));
-     row.append(btn("Remove","link",async()=>{check(await sb.from("group_members").delete().match({group_id:id,user_id:m.user_id}));redraw("Members")}))}return row}));
-   if(joined&&!owner)out.push(btn("Leave community","link",async()=>{check(await sb.from("group_members").delete().match({group_id:id,user_id:user.id}));redraw()}));return out}};
+     row.append(sure("Remove","link",async()=>{check(await sb.from("group_members").delete().match({group_id:id,user_id:m.user_id}));redraw("Members")},"Tap again to remove"))}return row}));
+   if(joined&&!owner)out.push(sure("Leave community","link",async()=>{check(await sb.from("group_members").delete().match({group_id:id,user_id:user.id}));redraw()},"Tap again to leave"));
+   if(owner)out.push(remover("Delete this community",g.name,"Its posts, small groups, events and church page are deleted for everyone. This cannot be undone.",()=>sb.rpc("delete_community",{g:String(id)}),()=>page("groups")));return out}};
  box.replaceChildren(...top,...await churchCard(g,owner,()=>openGroup(id,tab)),...tabbed(views,tab))}
 async function openSmall(id,tab){page("smallview");const box=$("smallview");box.replaceChildren();
  const s=check(await sb.from("small_groups").select("*").eq("id",id).single()),g=check(await sb.from("groups").select("*").eq("id",s.group_id).single());
@@ -790,12 +960,13 @@ async function openSmall(id,tab){page("smallview");const box=$("smallview");box.
   Prayer:async()=>prayerTab(id,runs,()=>redraw("Prayer")),
   Plan:async()=>planTab(id,runs,members,()=>redraw("Plan")),
   Meet:async()=>{const planned=await meetingsFor(s.group_id,id,runs,()=>redraw("Meet"));const room=check(await sb.from("small_rooms").select("room").eq("small_id",id))[0];if(!room)return planned;
-   const a=el("a","Join the video meeting","main full meetlink");a.href="https://meet.jit.si/Bibligram-"+room.room;a.target="_blank";a.rel="noopener noreferrer";return[...planned,a,el("p","This group always uses the same room. Only members see the link here, so do not post it elsewhere.","meta")]},
+   const a=el("a","Join the video meeting","main full meetlink");a.href="https://meet.jit.si/Bibligram-"+room.room;a.target="_blank";a.rel="noopener noreferrer";const share=el("button","Share link","link mini");share.onclick=()=>shareRoom(room.room);return[...planned,a,share,el("p","This group always uses the same room. Only members see the link here, so do not post it elsewhere.","meta")]},
   Members:async()=>{const out=runs?[...await requests(s.group_id,id,()=>redraw("Members")),await inviteBox(s.group_id,id,()=>redraw("Members"))]:[];
    if(runs&&s.purpose=="Mentorship")out.push(...await checkins(id,members,()=>redraw("Members")));
    out.push(el("h3","Members: "+members.length),...members.map(m=>{const row=el("div","","head");row.append(el("span",m.profiles?.username||"Member"));
-    if(runs&&m.user_id!=user.id)row.append(btn("Remove","link",async()=>{check(await sb.from("small_members").delete().match({small_id:id,user_id:m.user_id}));redraw("Members")}));return row}),
-    btn("Leave this group","link",async()=>{check(await sb.from("small_members").delete().match({small_id:id,user_id:user.id}));redraw()}));return out}};
+    if(runs&&m.user_id!=user.id)row.append(sure("Remove","link",async()=>{check(await sb.from("small_members").delete().match({small_id:id,user_id:m.user_id}));redraw("Members")},"Tap again to remove"));return row}),
+    sure("Leave this group","link",async()=>{check(await sb.from("small_members").delete().match({small_id:id,user_id:user.id}));redraw()},"Tap again to leave"));
+   if(runs)out.push(remover("Delete this small group",s.name,"Its posts, chat, prayers and meetings are deleted for everyone. This cannot be undone.",()=>sb.rpc("delete_small_group",{s:id}),()=>openGroup(g.id,"Small groups")));return out}};
  box.replaceChildren(...top,...tabbed(views,tab))}
 // Chat: one person (to) or one small group (small_id). Checks for new messages every few seconds while open.
 function chatBox({to,small_id}){const box=el("div","","chatbox"),list=el("div","","msgs"),row=el("div","","sendrow"),input=el("input");input.placeholder="Message";input.maxLength=2000;input.setAttribute("aria-label","Message");
@@ -805,7 +976,7 @@ function chatBox({to,small_id}){const box=el("div","","chatbox"),list=el("div","
   const r=await q.order("created_at",{ascending:false}).limit(100);if(r.error)return say("Could not load messages: "+r.error.message);
   const all=r.data.filter(m=>!blocked.has(m.sender_id)).reverse(),key=all.map(m=>m.id).join();if(key==seen&&list.childElementCount)return;seen=key;
   list.replaceChildren(...all.map(m=>{const mine=m.sender_id==user.id,d=el("div","","msg"+(mine?" me":""));if(small_id&&!mine)d.append(el("b",m.profiles?.username||"Member"));d.append(el("span",m.body));
-   d.append(btn(mine?"Delete":"Report","link mini",async()=>{if(!mine)return report("message",m.id,m.sender_id);check(await sb.from("messages").delete().match({id:m.id}));load()}));return d}));
+   if(mine)d.append(sure("Delete","link mini",async()=>{check(await sb.from("messages").delete().match({id:m.id}));seen="";load()}));else d.append(btn("Report","link mini",async()=>report("message",m.id,m.sender_id)),btn("Block","link mini",async()=>block(m.sender_id,()=>{seen="";load()})));return d}));
   if(!all.length)list.append(el("p","No messages yet. Say hello.","meta"));list.lastChild.scrollIntoView?.({block:"nearest"})};
  const send=btn("Send","main",async()=>{const body=input.value.trim();if(!body)return;const r=await sb.from("messages").insert(to?{to_id:to,body}:{small_id,body});
   if(r.error)return say(to?"Could not send. Both people must be adults who follow each other.":r.error.message);input.value="";await load()});
@@ -839,18 +1010,24 @@ $("auth").onclick=async()=>{const email=$("email").value.trim(),password=$("pass
  if(signup&&hasExtra){const a=await sb.from("ages").insert({band:age});if(!a.error){myAge=age;ageFor=user.id}}await checkAge();
  let taken=false;if(signup){const r=await sb.from("profiles").update({username}).eq("id",user.id);taken=!!r.error}
  $("pass").value="";await openProfile(user.id);if(taken)say("Account made, but that username is taken. Edit your profile.")};
-async function account(){if(!sb)return;user=(await sb.auth.getSession()).data.session?.user||null}
+async function account(){if(!sb)return;user=(await sb.auth.getSession()).data.session?.user||null;claimNotes();backup(true)}
 async function count(column,id){const r=await sb.from("follows").select("*",{count:"exact",head:true}).eq(column,id);check(r);return r.count}
 async function listPeople(column,id){const other=column=="following_id"?"follower_id":"following_id";
  const d=check(await sb.from("follows").select(`p:profiles!follows_${other}_fkey(id,username)`).eq(column,id));
  $("people").replaceChildren(el("h3",other=="follower_id"?"Followers":"Following"),...d.map(x=>{const b=el("button",x.p.username||"Member","full");b.onclick=()=>openProfile(x.p.id);return b}));
  if(!d.length)$("people").append(el("p","Nobody yet."))}
+// Your own streak and highlights, on your profile
+function ownExtras(own){let box=$("mystuff");if(!box){box=el("div");box.id="mystuff";$("profile").before(box)}
+ if(!own)return box.replaceChildren();const n=streak(db.days||[]),marks_=el("button","My highlights","full");marks_.onclick=highlights;
+ const flame=el("p","","meta");flame.append(el("span","\ud83d\udd25 "),el("span",String(n)),el("span"," day reading streak"));box.replaceChildren(flame,marks_)}
+function highlights(){const colours={y:"Yellow",g:"Green",b:"Blue",p:"Pink",1:"Yellow"},list=Object.entries(db.hl).sort((a,b)=>names.indexOf(a[0].replace(/ \d+:\d+$/,""))-names.indexOf(b[0].replace(/ \d+:\d+$/,""))||a[0].localeCompare(b[0],undefined,{numeric:true}));
+ sheet("My highlights",list.map(([ref,k])=>[`${ref}  \u00b7  ${colours[k]||""}`,()=>{shut();openPassage(ref)}]));if(!list.length)$("sheet").append(el("p","Nothing highlighted yet.","meta"))}
 async function openProfile(id){
  if(id&&sb){$("signedOut").hidden=true;$("profile").textContent="Loading..."}
  try{await showProfile(id)}catch(e){if(viewing!=id)return;const why=el("p","Could not load this account: "+(e?.message||"check your internet and try again.")),again=el("button","Try again","main full"),out=el("button","Log out","full");
   again.onclick=()=>openProfile(id);out.onclick=()=>$("leave").onclick();$("profile").replaceChildren(why,again,...(user?[out]:[]))}}
 async function showProfile(id){
- const mine_=++turn;viewing=id||null;const own=!!user&&id==user.id;
+ const mine_=++turn;viewing=id||null;const own=!!user&&id==user.id;backHere();ownExtras(own);
  $("signedOut").hidden=!!user||!!id;$("editor").hidden=true;
  ["profile","people","theirs","mine"].forEach(x=>$(x).replaceChildren());
  if(!sb||!id)return;
@@ -910,6 +1087,7 @@ async function communityTab(id,info,own){const ready=info&&"show_community" in i
 const days=n=>n+(n==1?" day":" days");
 const today=(back=0)=>{const d=new Date();d.setDate(d.getDate()-back);return d.toLocaleDateString("en-CA")};
 function streak(days){const set=new Set(days);let i=set.has(today())?0:1,n=0;while(set.has(today(i))){n++;i++}return n}
+let partnerTab="mine";
 async function partnerPage(){const box=$("partner"),back=el("button","\u2039 Read","link");back.onclick=()=>page("read");
  const head=[back,el("h3","Accountability partner")];box.replaceChildren(...head,el("p","Loading..."));
  if(!user)return box.replaceChildren(...head,el("p","Log in on the Profile tab first."));
@@ -935,12 +1113,15 @@ async function partnerPage(){const box=$("partner"),back=el("button","\u2039 Rea
    card.append(end("End partnership"))}
   out.push(card)}
  const taken=new Set(pairs.flatMap(x=>[x.requester_id,x.partner_id])),open_=fans.filter(f=>!taken.has(f)&&who.has(f));
- out.push(el("h3","Invite a follower"),...open_.map(f=>{const row=el("div","","person"),n=el("span");n.append(el("b",who.get(f).username||"Member"));row.append(face(who.get(f)),n,button("Invite",()=>sb.from("partners").insert({partner_id:f}),"follow main"));return row}));
- if(!open_.length)out.push(el("p","No followers to invite yet."));
+ const invite=[el("h3","Invite a follower"),...open_.map(f=>{const row=el("div","","person"),n=el("span");n.append(el("b",who.get(f).username||"Member"));row.append(face(who.get(f)),n,button("Invite",()=>sb.from("partners").insert({partner_id:f}),"follow main"));return row})];
+ if(!open_.length)invite.push(el("p","No followers to invite yet."));
  const mine=await sb.from("profiles").select("username").eq("id",user.id).maybeSingle();
  const sms=el("a","Invite a friend by text","link");sms.href="sms:?&body="+encodeURIComponent(`Want to be my Bible reading partner on Bibligram? Sign up and follow me: @${mine.data?.username||"me"}${/^https?:$/.test(location.protocol)&&!/googleusercontent|colab/.test(location.hostname)?" "+location.origin+location.pathname:""}`);
- out.push(sms);box.replaceChildren(...out)}
-$("buddy").innerHTML=svg("M3 12l4-5 4 2 2-2 4 1 4 5M7 7L3 16l3 2M17 8l4 8-3 2M8 15l3 3c1 1 3 0 2-1l2 1c1 1 3-1 1-2l-4-4-2 2c-1 1-3 0-2-2l3-3");
+ invite.push(sms);
+ const mineList=out.splice(head.length+1);if(!mineList.length)mineList.push(el("p","No partner yet. Open the Invite tab to ask someone.","meta"));
+ const bars=el("div","","tabs ubar"),body=el("div");const show=k=>{partnerTab=k;[...bars.children].forEach(b=>b.classList.toggle("on",b.dataset.k==k));body.replaceChildren(...(k=="mine"?mineList:invite))};
+ [["mine","My partner"],["invite","Invite"]].forEach(([k,label])=>{const b=el("button",label);b.dataset.k=k;b.onclick=()=>show(k);bars.append(b)});show(partnerTab);box.replaceChildren(...head,bars,body)}
+$("buddy").innerHTML=svg("M5 20c4 1.5 10 1.5 13-1 3-2.500 3-7 0-7.500-2-.3-3.500.5-4.500 2-1-1-2.500-1.300-4-1L10 8l2.500-.500V4.500L8 3.500C6 6 4 10 4 14c0 2.500.3 4.500 1 6z");
 $("buddy").onclick=async()=>{page("partner");try{await partnerPage()}catch(e){$("partner").append(el("p","Could not load this: "+(e?.message||"try again.")))}};
 async function shrink(file){const img=await createImageBitmap(file),side=Math.min(img.width,img.height),c=document.createElement("canvas");c.width=c.height=512;
  c.getContext("2d").drawImage(img,(img.width-side)/2,(img.height-side)/2,side,side,0,0,512,512);return new Promise(done=>c.toBlob(done,"image/jpeg",.85))}
@@ -964,7 +1145,7 @@ $("killgo").onclick=async()=>{const fail=t=>$("serr").textContent=t;if($("killwo
  try{for(const bucket of ["posts","avatars"]){const store=sb.storage.from(bucket),found=await store.list(user.id,{limit:1000});
     if(found.data?.length)await store.remove(found.data.map(f=>user.id+"/"+f.name))}
   const r=await sb.rpc("delete_my_account");if(r.error)return fail("Your pictures were removed, but the account was not deleted: "+r.error.message);
-  await sb.auth.signOut({scope:"local"});user=null;db.chat=[];save();$("settings").hidden=true;await openProfile(null);say("Your account was deleted.");welcome()
+  await sb.auth.signOut({scope:"local"});if(db.owner==user.id){db.notes={};db.vinfo={};db.shared={};delete db.owner;marks()}db.pages=(db.pages||[]).filter(n=>n.uid!=user.id);delete db.synced?.[user.id];user=null;db.chat=[];save();$("settings").hidden=true;await openProfile(null);say("Your account was deleted.");welcome()
  }finally{$("killgo").disabled=false}};
 $("sv").onclick=async()=>{const fail=t=>$("err").textContent=t;
  let website=$("site").value.trim();if(website&&!/^https?:\/\//i.test(website))website="https://"+website;
@@ -981,7 +1162,7 @@ const guide=[
  [/small group|private group|leader/,"Open Communities, pick one, then Small groups. The owner and leaders can start them.","Open Communities","groups"],
  [/who are you|your name|are you (a )?(real|human|person|ai)|\bdan\b/,"I'm Dan, the guide inside Bibligram. I'm not a person. I follow a written guide, so I can show you around and open verses.","Go to Home","feed"],
  [/highlight|colou?r/,"Open Read, tap a verse, then pick a colour.","Open Read","read"],
- [/share.*note|post.*note/,"Open Read, tap the verse, choose Notes, then Share note.","Open Read","read"],
+ [/share.*note|post.*note/,"Open Read, tap the verse, choose Notes, then Share what God showed you.","Open Read","read"],
  [/note|write down|journal/,"Open Read, tap a verse, choose Notes, write, then Save.","Open Read","read"],
  [/comment(ary|aries)|explain/,"Open Read, tap a verse, then Commentary.","Open Read","read"],
  [/greek|hebrew|original|root word/,"Open Read, tap a verse, then Greek or Hebrew. Tap a word for its meaning.","Open Read","read"],
@@ -989,7 +1170,7 @@ const guide=[
  [/cross.?ref|related verse/,"Open Read, tap a verse, then Cross-refs.","Open Read","read"],
  [/translation|version|kjv|bsb/,"Open Read and tap the translation name at the top.","Open Read","read"],
  [/dark|light mode|theme|setting|log ?out|sign ?out/,"Open Profile and tap the gear at the top.","Open Profile","me"],
- [/partner|accountab|streak/,"Open Read and tap the handshake icon.","Open Read","read"],
+ [/partner|accountab|streak/,"Open Read and tap the flexed arm icon.","Open Read","read"],
  [/audio|listen|music|instrumental/,"Open Read. The speaker plays the chapter and the music note plays a soft sound.","Open Read","read"],
  [/group|communit/,"Communities is the third tab on Home. Join one or start your own.","Open Communities","groups"],
  [/meet|call|video|study room/,"Open Meetings, tap New meeting, then Invite to copy the link.","Open Meetings","meet"],
@@ -997,7 +1178,7 @@ const guide=[
  [/profile|photo|picture|bio|account|log ?in|sign ?up|password|delete/,"Open Profile. Log in there, then Edit profile to change your details or delete your account.","Open Profile","me"],
  [/report|block/,"Tap the reply bubble under a post to find Report and Block. Profiles have them too.","Go to Home","feed"],
  [/sermon|grow|reading plan/,"Grow holds topics. Materials have not been added yet.","Open Growth","growth"],
- [/post|revelation|tweet/,"Tap the round + button on Home to write a post, or tap a verse in Read and choose Post your revelation.","Go to Home","feed"],
+ [/post|revelation|tweet/,"Tap the round + button on Home to write a post, or tap a verse in Read and choose Share what God showed you.","Go to Home","feed"],
  [/read|bible|chapter/,"Open Read and tap the book name to choose a chapter.","Open Read","read"]];
 const spot=q=>{for(const n of [...names].sort((a,b)=>b.length-a.length)){const m=q.match(new RegExp(`(?:^|[^a-z0-9])${n}\\s+(\\d+)(?:\\s*(?::|verse)\\s*(\\d+))?`,"i"));if(m)return{n,c:+m[1],v:+(m[2]||0)}}return null};
 async function answer(q){const low=q.toLowerCase(),how=/^(how|where|can i|i want to|take me|open|show me how)/.test(low),at=spot(q),hit=guide.find(g=>g[0].test(low));
@@ -1057,17 +1238,21 @@ async function startMedia(){stopMedia();const mine=opening;
  try{const got=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user"},audio:false});if(mine!=opening)return got.getTracks().forEach(t=>t.stop());stream=got;$("mvid").srcObject=got;$("mstate").textContent="Preview, only you can see this"}
  catch(e){if(mine!=opening)return;$("mstate").textContent="No camera preview here"}
  controls()}
-function openRoom(code){meeting=code;micOn=camOn=true;const who=user?.email?.split("@")[0]||"You";
- $("mname").textContent=code.replace(/-[a-z0-9]{6}$/,"").replace(/_/g," ");$("mface").textContent=who[0].toUpperCase();$("mwho").textContent="You";$("mroom").hidden=false;controls();startMedia()}
+// A code like 482 913 077 stands for the room Meeting_482-913077
+const shortCode=room=>room.match(/^Meeting_(\d{3})-(\d{6})$/)?.slice(1).join("").replace(/(\d{3})(?=\d)/g,"$1 ");
+const newRoom=()=>{const d=String(crypto.getRandomValues(new Uint32Array(1))[0]%1e9).padStart(9,"0");return`Meeting_${d.slice(0,3)}-${d.slice(3)}`};
+function openRoom(code,title,host){meeting=code;micOn=true;camOn=false;const short=shortCode(code);$("mcode").hidden=!short;if(short)$("mcode").querySelector("b").textContent=short;$("mcall").textContent=host?"Start meeting":"Join meeting";const who=user?.email?.split("@")[0]||"You";
+ $("mname").textContent=title||code.replace(/-[a-z0-9]{6}$/,"").replace(/_/g," ");$("mface").textContent=who[0].toUpperCase();$("mwho").textContent="You";$("mroom").hidden=false;startMedia()}
 function leaveRoom(){stopMedia();$("mroom").hidden=true}
 $("mk").querySelector("i").innerHTML=svg(CAM);$("mjoin").querySelector("i").innerHTML=svg(ADD);
-$("mk").onclick=()=>{const n=$("room").value.trim().replace(/\s+/g,"_").replace(/\W/g,"")||"Meeting";openRoom(`${n}-${Math.random().toString(36).slice(2,8).padEnd(6,"0")}`)};
+$("mk").onclick=()=>openRoom(newRoom(),$("room").value.trim()||"Meeting",true);
 $("mjoin").onclick=()=>{$("joinrow").hidden=!$("joinrow").hidden};
-$("jgo").onclick=()=>{const code=$("jcode").value.match(/(?:Bibligram-)?([A-Za-z0-9_]+-[a-z0-9]{6})(?![A-Za-z0-9_-])/)?.[1];if(!code)return say("Paste the whole invite link or meeting code.");say("");openRoom(code)};
+$("jgo").onclick=()=>{const d=$("jcode").value.replace(/[\s-]/g,"");if(/^\d{9}$/.test(d)){say("");return openRoom(`Meeting_${d.slice(0,3)}-${d.slice(3)}`,"Meeting")}const code=$("jcode").value.match(/(?:Bibligram-)?([A-Za-z0-9_]+-[a-z0-9]{6})(?![A-Za-z0-9_-])/)?.[1];if(!code)return say("Paste the whole invite link or meeting code.");say("");openRoom(code)};
 $("mmic").onclick=()=>{micOn=!micOn;controls()};
 $("mcam").onclick=()=>{camOn=!camOn;startMedia()};
-$("minv").onclick=async()=>{try{await navigator.clipboard.writeText(meetUrl(meeting));$("mstate").textContent="Invite link copied"}catch(e){prompt("Copy this invite link",meetUrl(meeting))}};
-$("mcall").onclick=()=>{stopMedia();$("mvid").hidden=true;$("mface").hidden=false;$("mstate").textContent="Call opened in a new tab"};
+$("minv").onclick=$("mshare").onclick=async()=>{const short=shortCode(meeting),text=(short?"Join my Bibligram meeting. Code: "+short+"\n":"")+meetUrl(meeting);
+ try{if(navigator.share)await navigator.share({text});else{await navigator.clipboard.writeText(text);$("mstate").textContent="Invite copied"}}catch(e){if(e.name!="AbortError")prompt("Copy this invite",text)}};
+$("mcall").onclick=()=>{stopMedia();$("mvid").hidden=true;$("mface").hidden=false;$("mstate").textContent="Meeting opened in a new tab"};
 $("mleave").onclick=leaveRoom;
 let au;$("music").onclick=()=>{if(!au){au=new AudioContext();[130.8,196,261.6].forEach(f=>{const o=au.createOscillator(),g=au.createGain();o.frequency.value=f;g.gain.value=.03;o.connect(g).connect(au.destination);o.start()});$("music").classList.add("on")}
  else{const on=au.state=="running";on?au.suspend():au.resume();$("music").classList.toggle("on",!on)}};
@@ -1085,7 +1270,8 @@ $("snd").onclick=async()=>{if(playing)return quiet();
   if(playing!="loading")return;if(!reader)throw 0;
   player.src=links[reader];await player.play();playing="file";say($("tr").value=="BSB"?"Playing. Tap the speaker to stop.":"Playing the BSB reading. Tap the speaker to stop.")
  }catch(e){if(playing)readAloud()}};
-$("askai").insertAdjacentHTML("afterbegin",svg("M12 3l2.7 5.6 6.1.8-4.5 4.2 1.2 6.1-5.5-3-5.5 3 1.2-6.1-4.5-4.2 6.1-.8z"));
+$("askai").insertAdjacentHTML("afterbegin",svg("M2.500 14h13c2 0 3.500-1 6-3.500-1 6-5.500 9.500-10.500 9.500S3.500 17.500 2.500 14zM6 14c-.500-3 1.500-4.500 3.500-3.500M19 8c-2-1.500-1.500-3.500 0-5.500 1.500 2 2 4 0 5.500z"));
+db.danSince||=Date.now();if(Date.now()-db.danSince<2592e5)$("askai").append(el("small","Ask Dan"));
 $("fab").innerHTML=svg("M12 5v14M5 12h14");$("fab").onclick=()=>compose(null);
 $("gear").innerHTML=svg("M12 9a3 3 0 100 6 3 3 0 000-6zM10.3 3h3.4l.5 2.3 1.6.9 2.2-.7 1.7 3-1.7 1.5v1.9l1.7 1.6-1.7 3-2.2-.7-1.6.9-.5 2.3h-3.4l-.5-2.3-1.6-.9-2.2.7-1.7-3 1.7-1.6V10l-1.7-1.5 1.7-3 2.2.7 1.6-.9z");
 const IC={user:"M12 3a5 5 0 100 10 5 5 0 000-10zM4 21c0-8 16-8 16 0",lock:"M6 11h12v10H6zM8 11V7a4 4 0 018 0v4",bell:"M6 16V10a6 6 0 0112 0v6l2 2H4zM10 21h4",
@@ -1111,6 +1297,24 @@ async function blockedPage(){sheet("Blocked accounts",[]);const box=$("sheet"),i
   un.onclick=async()=>{const x=await sb.from("blocks").delete().match({blocker_id:user.id,blocked_id:id});if(x.error)return say(x.error.message);blocked.delete(id);row.remove()};
   row.append(who,un);box.append(row)}}
 const ask_=fn=>()=>{$("settings").hidden=true;fn()};
+const PRIVACY=["Last updated December 2026. Bibligram is a student project.",
+"What we keep: your email, username, age group and what you choose to add, such as profile details, posts, pictures, comments, messages, prayer requests, group activity, church listings, feedback and backed-up notes. It is stored with Supabase.",
+"Who sees it: posts, comments and profiles can be seen by other people. Messages are for the people in them, and leaders can see what is posted in their groups. Pictures are kept at web addresses that anyone with the link can open.",
+"Private notes are not shown to other users. They are not end-to-end encrypted, so whoever runs the Bibligram database could read them.",
+"Highlights, reading streak and drafts stay on this device.",
+"Outside services: Bible text comes from bible.helloao.org, maps and address search from OpenStreetMap, and video calls open in Jitsi. Each has its own privacy rules. Your location is used only when you tap Near me and is not saved.",
+"We do not sell your information or show ads.",
+"You can delete your account at the bottom of Settings. To ask a question or ask for something to be removed, use Send feedback in Settings."],
+TERMS=["You must be 13 or older to make an account.",
+"Be respectful. No harassment, hate, sexual content, threats, spam, or sharing other people's private information.",
+"Only post words and pictures you have the right to share. You keep ownership of them and let Bibligram show them in the app.",
+"You can report or block anyone. Leaders may remove content in their groups, and Bibligram may remove content or accounts that break these rules.",
+"Churches and teachers are responsible for what they post. A check mark means a church listing was looked at, not that everything it teaches is endorsed.",
+"Bibligram never handles money. Giving links go to the church's own page.",
+"Bibligram is offered as it is, without promises that it will always work. It does not replace a pastor, counselor, doctor or emergency help."];
+const showPrivacy=()=>note_("Privacy policy",PRIVACY),showTerms=()=>note_("Terms of use",TERMS);
+function feedback(){if(!loggedIn()||!sb)return;sheet("Send feedback",[]);const t=el("textarea","","wide"),go=el("button","Send","main full");t.rows=5;t.maxLength=2000;t.setAttribute("aria-label","Your feedback");t.placeholder="What worked, what broke, what you wish it did";
+ go.onclick=async()=>{if(!t.value.trim())return;go.disabled=true;const r=await sb.from("feedback").insert({body:t.value.trim()});go.disabled=false;if(r.error)return say(/feedback/.test(r.error.message)?"Feedback needs the latest setup in Supabase.":r.error.message);shut();say("Thank you. Your feedback was sent.")};$("sheet").append(t,go)}
 async function openSettings(done){const info=await myProfile(),list=$("slist");list.replaceChildren();
  const group=t=>list.append(el("h4",t,"sgroup"));
  const row=(icon,label,go,extra)=>{const b=el("button","","srow");b.innerHTML=svg(icon);b.append(el("span",label));
@@ -1132,7 +1336,10 @@ async function openSettings(done){const info=await myProfile(),list=$("slist");l
  group("Help and about");
  row(IC.help,"Help from Dan",ask_(()=>$("askai").onclick()));
  row(IC.book,"Sources and credits",()=>note_("Sources and credits",["Bible text: Berean Standard Bible, King James Version, World English Bible and American Standard Version (public domain).","Commentaries: Matthew Henry, John Gill, Adam Clarke and Jamieson-Fausset-Brown (public domain).","Study notes: Tyndale Open Study Notes (CC BY-SA 4.0).","Greek and Hebrew: Strong's dictionaries from Open Scriptures (CC BY-SA).","Bible data comes from the Free Use Bible API at bible.helloao.org.","Maps and address search: OpenStreetMap contributors (ODbL). Map display: Leaflet."]));
- row(IC.shield,"Privacy",()=>note_("Privacy",["Your account keeps your email, username, age group and what you choose to add: profile details, posts, pictures, messages and group activity. It is stored with Supabase.","Highlights and private notes stay on this device unless you share them.","Video calls open in Jitsi, which has its own privacy rules.","Church maps come from OpenStreetMap, which can see the area you are viewing. Your location is used only when you tap Near me, and Bibligram does not save it.","You can delete your account at any time at the bottom of Settings."]));
+ row(IC.shield,"Privacy",()=>note_("Privacy",["Your account keeps your email, username, age group and what you choose to add: profile details, posts, pictures, messages and group activity. It is stored with Supabase.","Private notes are saved on this device and backed up to your account. Other people using the app cannot see them. They are not end-to-end encrypted, so whoever runs the Bibligram database could read them. Highlights stay on this device, and clearing your browser data erases them.","Video calls open in Jitsi, which has its own privacy rules.","Church maps come from OpenStreetMap, which can see the area you are viewing. Your location is used only when you tap Near me, and Bibligram does not save it.","You can delete your account at any time at the bottom of Settings."]));
+ row(IC.info,"Send feedback",feedback);
+ row(IC.shield,"Privacy policy",showPrivacy);
+ row(IC.info,"Terms of use",showTerms);
  row(IC.info,"About Bibligram",()=>note_("About Bibligram",["A place to read the Bible, learn from trusted commentaries and grow with others."]));
  $("sfoot").hidden=!user;$("killbox").hidden=true;$("serr").textContent=done||"";$("settings").hidden=false}
 $("sclose").onclick=()=>{$("settings").hidden=true;if(user)openProfile(user.id)};
@@ -1157,7 +1364,8 @@ const directions=c=>{const a=el("a","Open in Maps","link");a.target="_blank";a.r
 let shownMap=null;
 async function churchesPage(){page("churches");const box=$("churches");
  const back=el("button","\u2039 Communities","link");back.onclick=()=>page("groups");
- const head=[back,el("h3","Find a church"),el("p","Only churches we have checked show up here.","meta")];
+ const add=el("button","+ Add your church","full addchurch");add.onclick=addChurch;
+ const head=[back,el("h3","Find a church"),el("p","Only churches we have checked show up here.","meta"),add];
  box.replaceChildren(...head,el("p","Loading...","meta"));
  const r=sb?await sb.from("churches").select("*").eq("verified",true).limit(500):{data:[]};
  if(r.error){hasChurches=false;return box.replaceChildren(...head,el("p","Run the church setup in Supabase first."))}
@@ -1168,12 +1376,12 @@ async function churchesPage(){page("churches");const box=$("churches");
  let map=null,L=null;
  const draw=()=>{const sorted=[...all].sort((a,b)=>here?miles(here,[a.lat,a.lng])-miles(here,[b.lat,b.lng]):a.name.localeCompare(b.name));
   list.replaceChildren(...sorted.map(c=>{const card=el("div","","card"),view=el("button","View church","main mini"),row=el("div","","row");
-   view.onclick=()=>openGroup(c.group_id);row.append(view,directions(c));
+   view.onclick=()=>churchPage(c.group_id);row.append(view,directions(c));
    const title=el("b",c.name,"name");card.append(title,el("span"," \u2713","tick"),el("div",c.address,"meta"));
    if(c.times)card.append(el("div",c.times,"meta"));
    if(here)card.append(el("div",`${miles(here,[c.lat,c.lng]).toFixed(1)} mi`,"meta"));
    card.append(row);return card}));
-  if(!all.length)list.append(el("p","No verified churches yet. To list yours, open your community and tap List this community as a church.","meta"))};
+  if(!all.length)list.append(el("p","No verified churches yet. Tap Add your church to list yours.","meta"))};
  near.onclick=()=>{if(!navigator.geolocation)return say("Your location is not available here.");near.disabled=true;
   navigator.geolocation.getCurrentPosition(p=>{near.disabled=false;here=[p.coords.latitude,p.coords.longitude];draw();if(map){const n=[...all].sort((x,y)=>miles(here,[x.lat,x.lng])-miles(here,[y.lat,y.lng]))[0];n?map.fitBounds([here,[n.lat,n.lng]],{padding:[40,40],maxZoom:13}):map.setView(here,11);L.circleMarker(here,{radius:7,color:"#fff",fillColor:"#2d8cff",fillOpacity:1}).addTo(map)}},
    ()=>{near.disabled=false;say("Your location was not shared. You can still move the map.")},{timeout:10000})};
@@ -1181,28 +1389,87 @@ async function churchesPage(){page("churches");const box=$("churches");
  if(!canMap())return holder.replaceChildren(el("p","The map only works from your Bibligram web link. The list still works.","meta"));
  try{L=await loadMap();if(!holder.isConnected)return;shownMap?.remove();
   map=shownMap=makeMap(L,holder,all.length?[all[0].lat,all[0].lng]:[39.5,-98.35],all.length?10:3);
-  all.forEach(c=>{const tag=el("div"),go=el("button","View church","link");go.onclick=()=>openGroup(c.group_id);tag.append(el("b",c.name),el("br"),go);pin(L,[c.lat,c.lng]).addTo(map).bindPopup(tag)});
+  all.forEach(c=>{const tag=el("div"),go=el("button","View church","link");go.onclick=()=>churchPage(c.group_id);tag.append(el("b",c.name),el("br"),go);pin(L,[c.lat,c.lng]).addTo(map).bindPopup(tag)});
   if(all.length>1)map.fitBounds(all.map(c=>[c.lat,c.lng]),{padding:[30,30],maxZoom:12})
  }catch(e){holder.replaceChildren(el("p","The map did not load. The list still works.","meta"))}}
+// Adding a church: use a community you already own, or one is made for it
+async function addChurch(){if(!loggedIn()||!sb)return;page("churches");shownMap?.remove();shownMap=null;const box=$("churches");
+ const back=el("button","\u2039 Find a church","link");back.onclick=churchesPage;box.replaceChildren(back,el("p","Loading...","meta"));
+ const owned=check(await sb.from("groups").select("*").eq("owner_id",user.id)),listed=owned.length?check(await sb.from("churches").select("group_id").in("group_id",owned.map(g=>g.id))).map(x=>x.group_id):[];
+ const start=g=>churchForm(g,undefined,async()=>check(await sb.from("churches").select("group_id").eq("group_id",g.id)).length?churchPage(g.id):churchesPage());
+ const out=[back,el("h3","Add your church")],free=owned.filter(g=>!listed.includes(g.id));
+ if(free.length)out.push(el("p","Use a community you already started:","meta"),...free.map(g=>{const b=el("button",g.name,"card full comm name");b.onclick=()=>start(g);return b}));
+ const card=el("div","","card"),name=el("input","","wide");name.maxLength=50;name.placeholder="Church name";name.setAttribute("aria-label","Church name");
+ card.append(el("b",free.length?"Or add a new church":"Your church"),name,el("p","This also creates your church's community in Bibligram.","meta"),btn("Continue","main full",async()=>{const n=name.value.trim();if(n.length<3)return say("Type your church's name first.");
+  const r=await sb.from("groups").insert({name:n}).select().single();if(r.error)return say(r.error.code=="23505"?"That name is taken.":r.error.message);
+  check(await sb.from("group_members").insert({group_id:r.data.id}));start(r.data)}));
+ out.push(card);box.replaceChildren(...out)}
 // What shows inside a community that is also a church
 async function churchCard(g,owner,redraw){if(!sb||!hasChurches)return[];
  const r=await sb.from("churches").select("*").eq("group_id",g.id);if(r.error)return[];
  const c=r.data[0],out=[];
- if(c){const card=el("div","","card");
-  card.append(el("b",c.verified?"\u2713 Verified church":"Waiting to be checked"),el("p",c.address,"meta"));
-  if(c.times)card.append(el("p",c.times));
-  if(c.phone)card.append(el("p",c.phone,"meta"));
-  if(/^https?:\/\//i.test(c.website||"")){const a=el("a",c.website.replace(/^https?:\/\//i,""),"link");a.href=c.website;a.target="_blank";a.rel="noopener noreferrer";card.append(a)}
-  card.append(el("h4","What we believe"),el("p",c.statement,"bio"),directions(c));
-  if(!owner&&user){const flag=el("button","Report","link mini");flag.onclick=()=>report("church",g.id,g.owner_id);card.append(el("br"),flag)}
-  out.push(card)}
+ if(c){const card=el("div","","card"),open=el("button","Open church page","main full");card.append(el("b",c.verified?"\u2713 Verified church":"Waiting to be checked"),el("p",c.address,"meta"),open);open.onclick=()=>churchPage(g.id);out.push(card)}
  if(owner){const b=el("button",c?"Edit church listing":"List this community as a church","full");b.onclick=()=>churchForm(g,c,redraw);out.push(b)}
  return out}
+// Every church gets its own page
+const outLink=(text,url,cls)=>{const a=el("a",text,cls);a.href=url;a.target="_blank";a.rel="noopener noreferrer";return a};
+const safe=u=>/^https?:\/\//i.test(u||"");
+const host=u=>{try{return new URL(u).hostname}catch{return""}};
+async function churchPage(id){page("church");const box=$("church");box.replaceChildren(el("p","Loading...","meta"));
+ const back=el("button","\u2039 Find a church","link");back.onclick=churchesPage;
+ const g=check(await sb.from("groups").select("*").eq("id",id).single()),c=check(await sb.from("churches").select("*").eq("group_id",id))[0];
+ if(!c)return box.replaceChildren(back,el("p","This church is not listed any more.","meta"));
+ const members=check(await sb.from("group_members").select("user_id").eq("group_id",id)),leaders=hasSmall?check(await sb.from("community_leaders").select("user_id").eq("group_id",id)):[];
+ const owner=g.owner_id==user.id,leads=owner||leaders.some(x=>x.user_id==user.id),joined=owner||members.some(m=>m.user_id==user.id),again=()=>churchPage(id);
+ const out=[back];
+ if(safe(c.photo_url)){const img=el("img","","chphoto");img.src=c.photo_url;img.alt="";out.push(img)}
+ const title=el("h3","");title.append(el("span",g.name,"name"),el("span",c.verified?" \u2713":"","tick"));out.push(title);
+ if(!c.verified)out.push(el("p","Waiting to be checked","meta"));
+ if(c.welcome){const card=el("div","","card");card.append(el("b","A word from the pastor"),el("p",c.welcome,"bio"));out.push(card)}
+ const acts=el("div","","chacts");acts.append(directions(c));
+ if(safe(c.website))acts.append(outLink("Visit our website",c.website,"main mini"));
+ if(safe(c.give_url))acts.append(outLink("Give",c.give_url,"main mini"));
+ out.push(acts);
+ if(safe(c.give_url))out.push(el("p","Giving happens on "+host(c.give_url)+". Bibligram never handles money.","meta name"));
+ const info=el("div","","card");info.append(el("p",c.address,"name"));if(c.times)info.append(el("p",c.times,"name"));if(c.phone)info.append(el("p",c.phone,"meta name"));out.push(info);
+ if(joined){const open=el("button","Open the community","full");open.onclick=()=>openGroup(id);out.push(open)}
+ else out.push(el("h3","Join our community"),await joinButton("group_members",g,id,null,again));
+ out.push(el("h3","Events"),...await eventList(id,leads,again));
+ out.push(el("h3","Small groups"));
+ if(!joined)out.push(el("p","Join the community to sign up for a small group.","meta"));
+ else if(hasSmall){const list=check(await sb.from("small_groups").select("*").eq("group_id",id).order("name"));
+  out.push(...list.map(x=>{const b=el("button",x.name,"card full comm");b.append(el("span",(x.purpose||"Bible study")+" \u00b7 "+shortAccess(x),"meta"));b.onclick=()=>openSmall(x.id);return b}),...(list.length?[]:[el("p","No small groups yet.","meta")]))}
+ const faith=el("div","","card");faith.append(el("h4","What we believe"),el("p",c.statement,"bio"));out.push(faith);
+ if(owner){const b=el("button","Edit church listing","full");b.onclick=()=>churchForm(g,c,again);out.push(b)}
+ else{const flag=el("button","Report","link mini");flag.onclick=()=>report("church",g.id,g.owner_id);out.push(flag)}
+ box.replaceChildren(...out)}
+async function eventList(id,leads,redraw){const r=await sb.from("church_events").select("*").eq("group_id",id);
+ if(r.error)return leads?[el("p","Run the church pages setup in Supabase first.","meta")]:[];
+ const list=r.data.map(e=>({...e,at:nextTime(e)})).filter(e=>e.at>Date.now()-72e5).sort((a,b)=>a.at-b.at);
+ const cards=list.map(e=>{const card=el("div","","card"),row=el("div","","head"),add=el("button","Add to my calendar","link mini");
+  card.append(el("b",e.title,"name"),el("div",e.at.toLocaleString(db.lang||"en",{weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}),"meta"));
+  if(e.weekly)card.append(el("div","Every week","meta"));if(e.place)card.append(el("div",e.place,"meta name"));if(e.details)card.append(el("p",e.details,"bio"));
+  add.onclick=()=>calFile("event-"+e.id,e.title,e.at,e.weekly,[e.details,e.place].filter(Boolean).join("\n"),e.place,"");row.append(add);
+  if(leads){const no=el("button","Remove","link mini");no.onclick=async()=>{if(!no.dataset.arm){no.dataset.arm=1;no.textContent="Tap again to remove";return}const d=await sb.from("church_events").delete().eq("id",e.id);if(d.error)return say(d.error.message);redraw()};row.append(no)}
+  card.append(row);return card});
+ if(!cards.length)cards.push(el("p","No events posted yet.","meta"));
+ if(leads){const form=el("details","","card"),field=(label,max,type)=>{const i=el("input","","wide");if(type)i.type=type;else i.maxLength=max;i.placeholder=label;i.setAttribute("aria-label",label);return i},
+   name=field("Event name",80),when=field("Date and time",0,"datetime-local"),place=field("Where (optional)",120),about=field("Details (optional)",500),label=el("label"),weekly=el("input"),go=el("button","Post event","main full");
+  weekly.type="checkbox";label.append(weekly," Repeat every week");
+  go.onclick=async()=>{const at=new Date(when.value);if(!name.value.trim())return say("Give it a name first.");if(!when.value||isNaN(at))return say("Pick a date and time.");if(at<Date.now())return say("Pick a time that has not passed.");
+   go.disabled=true;const a=await sb.from("church_events").insert({group_id:id,title:name.value.trim(),starts_at:at.toISOString(),weekly:weekly.checked,place:place.value.trim(),details:about.value.trim()});go.disabled=false;
+   if(a.error)return say(a.error.message);say("");redraw()};
+  form.append(el("summary","Add an event"),name,when,place,about,label,go);cards.unshift(form)}
+ return cards}
+// Church photos are resized on the phone, which also drops the hidden location data in the file
+async function wide(file){const img=await createImageBitmap(file),k=Math.min(1,1200/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
+ c.getContext("2d").drawImage(img,0,0,c.width,c.height);return new Promise(done=>c.toBlob(done,"image/jpeg",.85))}
 async function churchForm(g,c,redraw){const box=$("churches");page("churches");shownMap?.remove();shownMap=null;box.replaceChildren();
  const back=el("button","\u2039 "+g.name,"link");back.onclick=redraw;
  const field=(label,value,max,tag="input")=>{const i=el(tag,"","wide");i.value=value||"";i.maxLength=max;i.placeholder=label;i.setAttribute("aria-label",label);return i};
  const address=field("Street address, city and state",c?.address,200),times=field("Service times, like Sundays 10am",c?.times,200),site=field("Website (https://...)",c?.website,200),
   phone=field("Church phone (shown to everyone)",c?.phone,30),faith=field("Statement of faith: what your church believes",c?.statement,2000,"textarea");faith.rows=6;
+ const hello=field("A short welcome from your pastor (optional)",c?.welcome,600,"textarea"),give=field("Your giving page (https://..., optional)",c?.give_url,200),shot=el("label","Church photo (optional)","card"),pick=el("input");hello.rows=3;pick.type="file";pick.accept="image/*";shot.append(pick);
  const look=el("button","Find this address on the map","full"),holder=el("div","","churchmap"),ok=el("label"),tick=el("input"),save=el("button",c?"Save changes":"Send for checking","main full"),msg=el("p","","meta");
  tick.type="checkbox";tick.checked=!!c;ok.append(tick," I can speak for this church, and this address can be shown to everyone.");
  let at=c?[c.lat,c.lng]:null,map=null,marker=null,L=null;
@@ -1219,11 +1486,15 @@ async function churchForm(g,c,redraw){const box=$("churches");page("churches");s
   if(faith.value.trim().length<20)return fail("Write at least a sentence about what your church believes.");
   if(web&&!/^https?:\/\//i.test(web))return fail("The website must start with https://");
   if(!tick.checked)return fail("Tick the box to continue.");
+  const gift=give.value.trim();if(gift&&!/^https:\/\//i.test(gift))return fail("The giving link must start with https://");
   const row={address:address.value.trim(),lat:at[0],lng:at[1],times:times.value.trim(),website:web,phone:phone.value.trim(),statement:faith.value.trim()};
-  save.disabled=true;const r=c?await sb.from("churches").update(row).eq("group_id",g.id):await sb.from("churches").insert({group_id:g.id,...row});save.disabled=false;
-  if(r.error)return fail(/row-level/.test(r.error.message)?"Only an adult who owns the community can list a church.":/churches/.test(r.error.message)&&/not|find/.test(r.error.message)?"Run the church setup in Supabase first.":r.error.message);
+  if(hello.value.trim()||c?.welcome!==undefined)row.welcome=hello.value.trim();if(gift||c?.give_url!==undefined)row.give_url=gift;
+  save.disabled=true;
+  if(pick.files[0]){try{const path=user.id+"/church-"+Date.now()+".jpg",store=sb.storage.from("posts"),up=await store.upload(path,await wide(pick.files[0]),{contentType:"image/jpeg"});if(up.error)throw 0;row.photo_url=store.getPublicUrl(path).data.publicUrl}
+   catch{save.disabled=false;return fail("That photo could not be added. Try a JPG or PNG.")}}const r=c?await sb.from("churches").update(row).eq("group_id",g.id):await sb.from("churches").insert({group_id:g.id,...row});save.disabled=false;
+  if(r.error)return fail(/welcome|give_url|photo_url/.test(r.error.message)&&/column|schema/.test(r.error.message)?"Run the church pages setup in Supabase first.":/row-level/.test(r.error.message)?"Only an adult who owns the community can list a church.":/churches/.test(r.error.message)&&/not|find/.test(r.error.message)?"Run the church setup in Supabase first.":r.error.message);
   await redraw();say("Saved. New and changed listings are checked before they appear.")};
- box.append(back,el("h3","Your church"),el("p","Use a public meeting place, not a private home.","meta"),address,look,holder,times,site,phone,faith,ok,save,msg);
+ box.append(back,el("h3","Your church"),el("p","Use a public meeting place, not a private home.","meta"),address,look,holder,times,site,phone,faith,hello,shot,give,ok,save,msg);
  if(c){const gone=el("button","Remove church listing","link");gone.onclick=async()=>{if(!gone.dataset.arm){gone.dataset.arm=1;gone.textContent="Tap again to remove";return}const r=await sb.from("churches").delete().eq("group_id",g.id);if(r.error)return say(r.error.message);redraw()};box.append(gone)}
  if(!canMap())return holder.replaceChildren(el("p","The map only works from your Bibligram web link.","meta"));
  try{L=await loadMap();if(!holder.isConnected)return;map=shownMap=makeMap(L,holder,at||[39.5,-98.35],at?16:3);if(at)place(at);map.on("click",e=>place([e.latlng.lat,e.latlng.lng]))}
@@ -1235,35 +1506,85 @@ function welcome(){$("welcome").hidden=false;$("wbtns").hidden=false}
 const atStart=()=>{authReady=true;if(user)$("welcome").hidden=true;else{page("read");welcome()}};
 const enter=(up)=>{$("welcome").hidden=true;page("me");openProfile(null);if(signup!=up)$("swap").onclick()};
 $("wlogin").onclick=()=>enter(false);$("wsign").onclick=()=>enter(true);
+$("wterms").onclick=()=>showTerms();$("wpriv").onclick=()=>showPrivacy();
 $("wread").onclick=()=>{$("welcome").hidden=true;page("read")};
+// Permanent rooms and calendar reminders
+async function roomFor(group_id,small_id){if(!group_id)return null;try{if(small_id)return(await sb.from("small_rooms").select("room").eq("small_id",small_id)).data?.[0]?.room||null;
+  const r=await sb.rpc("community_room",{g:String(group_id)});return r.error?null:r.data}catch{return null}}
+async function shareRoom(code){const url=meetUrl(code);try{if(navigator.share)await navigator.share({url});else{await navigator.clipboard.writeText(url);say("Link copied.")}}catch(e){if(e.name!="AbortError")say(url)}}
+async function communityRoom(g){const code=await roomFor(g.id);if(!code)return[];const card=el("div","","card"),row=el("div","","head"),join=el("button","Join the room","main mini"),share=el("button","Share link","link mini");
+ card.append(el("b","Community room"),el("div","Always open, always the same link.","meta"));join.onclick=()=>openRoom(code,g.name);share.onclick=()=>shareRoom(code);row.append(join,share);card.append(row);return[card]}
+// A calendar file makes the phone itself do the reminding. Local wall-clock time, so weekly meetings keep their hour.
+async function remind(m){const room=await roomFor(m.group_id,m.small_id)||m.room;calFile("meeting-"+m.id,m.title,m.at,m.weekly,"Join: "+meetUrl(room),"",meetUrl(room))}
+function calFile(uid,title,at,weekly,about,place,url){const pad=n=>String(n).padStart(2,"0"),
+  local=d=>""+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+"T"+pad(d.getHours())+pad(d.getMinutes())+"00",
+  esc=t=>String(t).replace(/\\/g,"\\\\").replace(/[;,]/g,"\\$&").replace(/\r?\n/g,"\\n");
+ const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Bibligram//EN","BEGIN:VEVENT","UID:bibligram-"+uid,"DTSTAMP:"+new Date().toISOString().replace(/[-:]|\.\d+/g,""),
+  "DTSTART:"+local(at),"DURATION:PT1H",...(weekly?["RRULE:FREQ=WEEKLY"]:[]),"SUMMARY:"+esc(title),...(about?["DESCRIPTION:"+esc(about)]:[]),...(place?["LOCATION:"+esc(place)]:[]),...(url?["URL:"+url]:[]),
+  "BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+esc(title),"TRIGGER:-PT10M","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
+ const a=el("a");a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));a.download=uid.split("-")[0]+".ics";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}
+async function showSoon(){const box=$("soon");if(!user||!sb||!hasMeetings){box.replaceChildren();return}
+ const r=await sb.from("meetings").select("*").limit(200);if(r.error)return box.replaceChildren();
+ const m=r.data.map(m=>({...m,at:nextTime(m)})).filter(m=>m.at-Date.now()<18e5&&Date.now()-m.at<36e5).sort((a,b)=>a.at-b.at)[0];$("nav").querySelector("[data-id=meet]").classList.toggle("dot",!!m);if(!m)return box.replaceChildren();
+ const card=el("div","","card"),join=el("button","Join meeting","main mini");card.append(el("b",m.at>Date.now()?"Starting soon":"Happening now"),el("div",m.title,"meta name"),join);
+ join.onclick=async()=>openRoom(await roomFor(m.group_id,m.small_id)||m.room,m.title);box.replaceChildren(card)}
+setInterval(showSoon,6e4);
+// A dot on Messages for something new; Meetings gets one when a meeting is about to start
+let newest=0;
+function seenChats(){if(!user)return;(db.chatSeen||={})[user.id]=Math.max(Date.now(),newest);$("chatBtn").classList.remove("dot");save()}
+async function unread(){if(!sb||!user)return;const r=await sb.from("messages").select("created_at").eq("to_id",user.id).order("created_at",{ascending:false}).limit(1);
+ newest=r.data?.[0]?Date.parse(r.data[0].created_at):0;$("chatBtn").classList.toggle("dot",newest>(db.chatSeen?.[user.id]||0))}
+setInterval(unread,6e4);
 // Scheduled meetings
 let hasMeetings=true;
 const nextTime=m=>{const d=new Date(m.starts_at);while(m.weekly&&d<Date.now()-72e5)d.setDate(d.getDate()+7);return d};
 async function meetingCards(list,canCancel,redraw,names){
- return list.map(m=>({...m,at:nextTime(m)})).filter(m=>m.at>Date.now()-72e5).sort((a,b)=>a.at-b.at).map(m=>{const card=el("div","","card"),row=el("div","","head"),join=el("button","Join meeting","main mini");
+ return list.map(m=>({...m,at:m.on||nextTime(m)})).filter(m=>m.on||m.at>Date.now()-72e5).sort((a,b)=>a.at-b.at).map(m=>{const card=el("div","","card"),row=el("div","","head"),join=el("button","Join meeting","main mini");
   card.append(el("b",m.title,"name"),el("div",m.at.toLocaleString(db.lang||"en",{weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}),"meta"));
-  if(m.weekly)card.append(el("div","Every week","meta"));if(names?.[m.group_id])card.append(el("div",names[m.group_id],"meta name"));
-  join.onclick=()=>openRoom(m.room);row.append(join);
-  if(canCancel){const no=el("button","Cancel meeting","link mini");no.onclick=async()=>{if(!no.dataset.arm){no.dataset.arm=1;no.textContent="Tap again to cancel it";return}const r=await sb.from("meetings").delete().eq("id",m.id);if(r.error)return say(r.error.message);redraw()};row.append(no)}
+  if(m.weekly)card.append(el("div","Every week","meta"));if(!m.group_id&&shortCode(m.room))card.append(el("div","Code: "+shortCode(m.room),"meta name"));if(names?.[m.group_id])card.append(el("div",names[m.group_id],"meta name"));
+  join.onclick=async()=>openRoom(await roomFor(m.group_id,m.small_id)||m.room,m.title);row.append(join);
+  const bell=el("button","Add to my calendar","link mini");bell.onclick=()=>remind(m);row.append(bell);
+  if(!m.group_id){const share=el("button","Share link","link mini");share.onclick=()=>shareRoom(m.room);row.append(share)}
+  if(canCancel||!m.group_id){const no=el("button","Cancel meeting","link mini");no.onclick=async()=>{if(!no.dataset.arm){no.dataset.arm=1;no.textContent="Tap again to cancel it";return}const r=await sb.from("meetings").delete().eq("id",m.id);if(r.error)return say(r.error.message);redraw()};row.append(no)}
   card.append(row);return card})}
 function scheduleForm(group_id,small_id,redraw){const box=el("details","","card"),title=el("input","","wide"),when=el("input","","wide"),label=el("label"),weekly=el("input"),go=el("button","Schedule","main full");
  title.placeholder="Meeting title";title.maxLength=80;title.setAttribute("aria-label","Meeting title");when.type="datetime-local";when.setAttribute("aria-label","Date and time");
  weekly.type="checkbox";label.append(weekly," Repeat every week");
  go.onclick=async()=>{if(!title.value.trim())return say("Give it a name first.");const at=new Date(when.value);if(!when.value||isNaN(at))return say("Pick a date and time.");if(at<Date.now())return say("Pick a time that has not passed.");
   const slug=title.value.trim().replace(/\s+/g,"_").replace(/\W/g,"").slice(0,40)||"Meeting",code=Math.random().toString(36).slice(2,8).padEnd(6,"0");
-  go.disabled=true;const r=await sb.from("meetings").insert({group_id,small_id,title:title.value.trim(),starts_at:at.toISOString(),weekly:weekly.checked,room:`${slug}-${code}`});go.disabled=false;
-  if(r.error)return say(r.error.message);say("");redraw()};
+  go.disabled=true;const r=await sb.from("meetings").insert({group_id,small_id,title:title.value.trim(),starts_at:at.toISOString(),weekly:weekly.checked,room:group_id?`${slug}-${code}`:newRoom()});go.disabled=false;
+  if(r.error)return say(!group_id&&/group_id|policy/.test(r.error.message)?"Run the personal meetings setup in Supabase first.":r.error.message);say("");redraw()};
  box.append(el("summary","Schedule a meeting"),title,when,label,go);return box}
 async function meetingsFor(group_id,small_id,runs,redraw){if(!hasMeetings)return[el("p","Run the meetings setup in Supabase first.")];
  let q=sb.from("meetings").select("*").eq("group_id",group_id);q=small_id?q.eq("small_id",small_id):q.is("small_id",null);const r=await q;
  if(r.error){hasMeetings=false;return[el("p","Run the meetings setup in Supabase first.")]}
  const cards=await meetingCards(r.data,runs,redraw);
  return[...(runs?[scheduleForm(group_id,small_id,redraw)]:[]),...cards,...(cards.length?[]:[el("p","No meetings scheduled yet.","meta")])]}
-async function showUpcoming(){const box=$("upcoming");box.replaceChildren();if(!user||!sb)return;
- const r=await sb.from("meetings").select("*").limit(200);if(r.error)return;
- const ids=[...new Set(r.data.map(m=>m.group_id))],groups=ids.length?check(await sb.from("groups").select("*").in("id",ids)):[];
- const cards=await meetingCards(r.data,false,showUpcoming,Object.fromEntries(groups.map(g=>[g.id,g.name])));
- box.replaceChildren(el("h3","Coming up"),...cards,...(cards.length?[]:[el("p","Nothing scheduled. Leaders schedule meetings inside their community or small group.","meta")]))}
+// Meetings page: schedule your own, a month calendar, and the list
+let calMonth=null,calDay=null;
+const dayKey=d=>d.getFullYear()+"-"+d.getMonth()+"-"+d.getDate();
+function occurrences(list,from,to){const out=[];for(const m of list){const d=new Date(m.starts_at);
+  while(d<to){if(d>=from)out.push({...m,on:new Date(d)});if(!m.weekly)break;d.setDate(d.getDate()+7)}}return out}
+function calendar(list){const lang=db.lang||"en",y=calMonth.getFullYear(),mo=calMonth.getMonth(),box=el("div","","card cal"),head=el("div","","calhead"),grid=el("div","","calgrid");
+ const step=(text,label,by)=>{const b=el("button",text,"link");b.setAttribute("aria-label",label);b.onclick=()=>{calMonth=new Date(y,mo+by,1);calDay=null;showUpcoming()};return b};
+ head.append(step("\u2039","Previous month",-1),el("b",calMonth.toLocaleDateString(lang,{month:"long",year:"numeric"})),step("\u203a","Next month",1));
+ for(let i=0;i<7;i++)grid.append(el("span",new Date(2023,0,1+i).toLocaleDateString(lang,{weekday:"narrow"}),"meta"));
+ for(let i=new Date(y,mo,1).getDay();i>0;i--)grid.append(el("span"));
+ const busy=new Set(occurrences(list,new Date(y,mo,1),new Date(y,mo+1,1)).map(m=>dayKey(m.on)));
+ for(let n=1,last=new Date(y,mo+1,0).getDate();n<=last;n++){const d=new Date(y,mo,n),k=dayKey(d),b=el("button",String(n),"day"+(busy.has(k)?" busy":"")+(k==dayKey(new Date())?" today":"")+(calDay&&k==dayKey(calDay)?" sel":""));
+  b.setAttribute("aria-label",d.toLocaleDateString(lang,{month:"long",day:"numeric"}));b.onclick=()=>{calDay=calDay&&k==dayKey(calDay)?null:d;showUpcoming()};grid.append(b)}
+ box.append(head,grid,el("div","Tap a day to see or schedule.","meta"));return box}
+async function showUpcoming(){const box=$("upcoming");if(!user||!sb)return box.replaceChildren();
+ const r=await sb.from("meetings").select("*").limit(200);if(r.error)return box.replaceChildren(el("p","Run the meetings setup in Supabase first."));
+ const ids=[...new Set(r.data.map(m=>m.group_id).filter(Boolean))],groups=ids.length?check(await sb.from("groups").select("*").in("id",ids)):[];
+ const now=new Date();calMonth||=new Date(now.getFullYear(),now.getMonth(),1);
+ const form=scheduleForm(null,null,showUpcoming),day=calDay;
+ if(day){const at=new Date(day);at.setHours(18,0,0,0);if(at<now&&dayKey(day)==dayKey(now))at.setHours(23,0,0,0);
+  if(at>now){const pad=n=>String(n).padStart(2,"0");form.querySelector("input[type=datetime-local]").value=at.getFullYear()+"-"+pad(at.getMonth()+1)+"-"+pad(at.getDate())+"T"+pad(at.getHours())+":00";form.open=true}}
+ const list=day?occurrences(r.data,day,new Date(day.getFullYear(),day.getMonth(),day.getDate()+1)):r.data;
+ const cards=await meetingCards(list,false,showUpcoming,Object.fromEntries(groups.map(g=>[g.id,g.name])));
+ const title=day?el("h3",day.toLocaleDateString(db.lang||"en",{weekday:"long",month:"long",day:"numeric"})):el("h3","Coming up");
+ box.replaceChildren(form,calendar(r.data),title,...cards,...(cards.length?[]:[el("p",day?"Nothing on this day.":"Nothing scheduled yet.","meta")]))}
 // App language. Only the app's own words are translated, never what people write or the Bible text.
 const LANGS=[["en","English"],["es","Espa\u00f1ol"],["fr","Fran\u00e7ais"],["pt","Portugu\u00eas"],["zh","\u4e2d\u6587"],["ko","\ud55c\uad6d\uc5b4"]];
 const UIWORDS=new Map(`Read|Leer|Lire|Ler|阅读|읽기
@@ -1400,6 +1721,85 @@ Meeting title|Título de la reunión|Titre de la réunion|Título da reunião|�
 Repeat every week|Repetir cada semana|Répéter chaque semaine|Repetir toda semana|每周重复|매주 반복
 Every week|Cada semana|Chaque semaine|Toda semana|每周|매주
 Cancel meeting|Cancelar reunión|Annuler la réunion|Cancelar reunião|取消会议|모임 취소
+Add to my calendar|Añadir a mi calendario|Ajouter à mon calendrier|Adicionar ao meu calendário|添加到我的日历|내 캘린더에 추가
+Community room|Sala de la comunidad|Salle de la communauté|Sala da comunidade|社区会议室|커뮤니티 방
+Always open, always the same link.|Siempre abierta, siempre el mismo enlace.|Toujours ouverte, toujours le même lien.|Sempre aberta, sempre o mesmo link.|随时开放，链接不变。|항상 열려 있고 링크는 같습니다.
+Join the room|Entrar en la sala|Rejoindre la salle|Entrar na sala|进入会议室|방 참여
+Share link|Compartir enlace|Partager le lien|Compartilhar link|分享链接|링크 공유
+Starting soon|Empieza pronto|Commence bientôt|Começa em breve|即将开始|곧 시작
+Happening now|En curso ahora|En cours|Acontecendo agora|正在进行|지금 진행 중
+Tap a day to see or schedule.|Toca un día para ver o programar.|Touchez un jour pour voir ou planifier.|Toque num dia para ver ou agendar.|点击日期查看或安排。|날짜를 눌러 확인하거나 예약하세요.
+Nothing on this day.|Nada este día.|Rien ce jour-là.|Nada neste dia.|这一天没有安排。|이 날은 일정이 없습니다.
+Nothing scheduled yet.|Aún no hay nada programado.|Rien de prévu pour l’instant.|Nada agendado ainda.|暂无安排。|아직 예정된 일정이 없습니다.
+Previous month|Mes anterior|Mois précédent|Mês anterior|上个月|이전 달
+Next month|Mes siguiente|Mois suivant|Próximo mês|下个月|다음 달
+Meeting code|Código de reunión|Code de réunion|Código da reunião|会议代码|회의 코드
+Share code|Compartir código|Partager le code|Compartilhar código|分享代码|코드 공유
+Start meeting|Iniciar reunión|Démarrer la réunion|Iniciar reunião|开始会议|회의 시작
+The meeting opens in a new tab, with share screen and chat in its toolbar. An iPhone needs the free Jitsi Meet app to share its screen.|La reunión se abre en otra pestaña, con compartir pantalla y chat en su barra. Un iPhone necesita la app gratuita Jitsi Meet para compartir pantalla.|La réunion s’ouvre dans un nouvel onglet, avec le partage d’écran et le chat dans sa barre. Un iPhone a besoin de l’application gratuite Jitsi Meet pour partager son écran.|A reunião abre em outra aba, com compartilhamento de tela e chat na barra. Um iPhone precisa do app gratuito Jitsi Meet para compartilhar a tela.|会议在新标签页打开，工具栏中有屏幕共享和聊天。iPhone 需要免费的 Jitsi Meet 应用才能共享屏幕。|회의는 새 탭에서 열리며 도구 모음에 화면 공유와 채팅이 있습니다. iPhone에서 화면을 공유하려면 무료 Jitsi Meet 앱이 필요합니다.
+Type the meeting code or paste the link|Escribe el código o pega el enlace|Saisissez le code ou collez le lien|Digite o código ou cole o link|输入会议代码或粘贴链接|회의 코드를 입력하거나 링크를 붙여넣으세요
+Notes|Notas|Notes|Notas|笔记|노트
+New note|Nota nueva|Nouvelle note|Nova nota|新笔记|새 노트
+Search notes|Buscar notas|Rechercher des notes|Pesquisar notas|搜索笔记|노트 검색
+Verses|Versículos|Versets|Versículos|经文|구절
+Sermons|Sermones|Sermons|Sermões|讲道|설교
+Devotions|Devocionales|Méditations|Devocionais|灵修|묵상
+Prayer|Oración|Prière|Oração|祷告|기도
+Other|Otros|Autres|Outros|其他|기타
+No notes match.|Ninguna nota coincide.|Aucune note ne correspond.|Nenhuma nota encontrada.|没有匹配的笔记。|일치하는 노트가 없습니다.
+No notes yet. Tap New note.|Aún no hay notas. Toca Nota nueva.|Pas encore de notes. Touchez Nouvelle note.|Ainda não há notas. Toque em Nova nota.|还没有笔记。点击“新笔记”。|아직 노트가 없습니다. 새 노트를 누르세요.
+Start writing|Empieza a escribir|Commencez à écrire|Comece a escrever|开始书写|작성 시작
+Title|Título|Titre|Título|标题|제목
+Read while writing|Leer mientras escribes|Lire en écrivant|Ler enquanto escreve|边读边写|읽으면서 쓰기
+Full screen|Pantalla completa|Plein écran|Tela cheia|全屏|전체 화면
+Tap a verse to add it.|Toca un versículo para añadirlo.|Touchez un verset pour l’ajouter.|Toque num versículo para adicioná-lo.|点击经文即可添加。|구절을 누르면 추가됩니다.
+Read passage|Leer el pasaje|Lire le passage|Ler a passagem|阅读经文|본문 읽기
+Delete|Eliminar|Supprimer|Excluir|删除|삭제
+Tap again to delete|Toca otra vez para eliminar|Touchez encore pour supprimer|Toque de novo para excluir|再点一次删除|다시 누르면 삭제
+Share what God showed you|Comparte lo que Dios te mostró|Partagez ce que Dieu vous a montré|Compartilhe o que Deus lhe mostrou|分享神给你的启示|하나님이 보여주신 것 나누기
+Open church page|Abrir la página de la iglesia|Ouvrir la page de l’église|Abrir a página da igreja|打开教会主页|교회 페이지 열기
+A word from the pastor|Unas palabras del pastor|Un mot du pasteur|Uma palavra do pastor|牧师寄语|목사님의 인사말
+Visit our website|Visita nuestro sitio web|Visitez notre site|Visite nosso site|访问我们的网站|웹사이트 방문
+Give|Ofrendar|Donner|Ofertar|奉献|헌금
+Join our community|Únete a nuestra comunidad|Rejoignez notre communauté|Junte-se à nossa comunidade|加入我们的社区|커뮤니티에 참여하기
+Open the community|Abrir la comunidad|Ouvrir la communauté|Abrir a comunidade|打开社区|커뮤니티 열기
+Events|Eventos|Événements|Eventos|活动|행사
+No events posted yet.|Aún no hay eventos.|Aucun événement pour l’instant.|Ainda não há eventos.|暂无活动。|아직 행사가 없습니다.
+Add an event|Añadir un evento|Ajouter un événement|Adicionar um evento|添加活动|행사 추가
+Post event|Publicar evento|Publier l’événement|Publicar evento|发布活动|행사 게시
+Join the community to sign up for a small group.|Únete a la comunidad para inscribirte en un grupo pequeño.|Rejoignez la communauté pour vous inscrire à un petit groupe.|Entre na comunidade para se inscrever num pequeno grupo.|加入社区后即可报名小组。|커뮤니티에 참여하면 소그룹에 신청할 수 있습니다.
+Backed up to your account|Copia guardada en tu cuenta|Sauvegardé sur votre compte|Salvo na sua conta|已备份到你的账户|계정에 백업됨
+Saved on this phone. Backup will try again when you are online.|Guardado en este teléfono. La copia se intentará de nuevo con conexión.|Enregistré sur ce téléphone. La sauvegarde reprendra en ligne.|Salvo neste telefone. O backup tentará de novo quando houver internet.|已保存在本机。联网后会再次备份。|이 휴대폰에 저장됨. 온라인이 되면 다시 백업합니다.
+No notes yet. Tap + to start one.|Aún no hay notas. Toca + para empezar.|Pas encore de notes. Touchez + pour commencer.|Ainda não há notas. Toque em + para começar.|还没有笔记。点击 + 开始。|아직 노트가 없습니다. +를 눌러 시작하세요.
+Delete note|Eliminar nota|Supprimer la note|Excluir nota|删除笔记|노트 삭제
+Delete this community|Eliminar esta comunidad|Supprimer cette communauté|Excluir esta comunidade|删除此社区|이 커뮤니티 삭제
+Delete this small group|Eliminar este grupo pequeño|Supprimer ce petit groupe|Excluir este pequeno grupo|删除此小组|이 소그룹 삭제
+Yes, delete it|Sí, eliminar|Oui, supprimer|Sim, excluir|确认删除|네, 삭제합니다
+Clear all|Borrar todo|Tout effacer|Limpar tudo|全部清除|모두 지우기
+Today|Hoy|Aujourd’hui|Hoje|今天|오늘
+Previous 7 days|Últimos 7 días|7 derniers jours|Últimos 7 dias|过去 7 天|지난 7일
+Earlier|Antes|Plus tôt|Antes|更早|이전
++ Add your church|+ Añade tu iglesia|+ Ajoutez votre église|+ Adicione sua igreja|+ 添加你的教会|+ 교회 추가
+Add your church|Añade tu iglesia|Ajoutez votre église|Adicione sua igreja|添加你的教会|교회 추가
+Church name|Nombre de la iglesia|Nom de l’église|Nome da igreja|教会名称|교회 이름
+Continue|Continuar|Continuer|Continuar|继续|계속
+My partner|Mi compañero|Mon partenaire|Meu parceiro|我的伙伴|내 파트너
+Invite|Invitar|Inviter|Convidar|邀请|초대
+Next chapter ›|Capítulo siguiente ›|Chapitre suivant ›|Próximo capítulo ›|下一章 ›|다음 장 ›
+My highlights|Mis resaltados|Mes surlignages|Meus destaques|我的标记|내 하이라이트
+Send picture|Enviar imagen|Envoyer l’image|Enviar imagem|发送图片|사진 보내기
+Pinned|Fijadas|Épinglées|Fixadas|置顶|고정됨
+Pin|Fijar|Épingler|Fixar|置顶|고정
+Unpin|Desfijar|Détacher|Desafixar|取消置顶|고정 해제
+Folder|Carpeta|Dossier|Pasta|文件夹|폴더
+Add folder|Añadir carpeta|Ajouter un dossier|Adicionar pasta|添加文件夹|폴더 추가
+No folder|Sin carpeta|Sans dossier|Sem pasta|无文件夹|폴더 없음
+Whole group|Todo el grupo|Tout le groupe|Grupo todo|全组|전체 그룹
+Only leaders|Solo líderes|Responsables seulement|Somente líderes|仅组长|리더만
+Mark answered|Marcar respondida|Marquer comme exaucée|Marcar respondida|标记已应允|응답받음 표시
+Send feedback|Enviar comentarios|Envoyer un avis|Enviar feedback|发送反馈|의견 보내기
+Privacy policy|Política de privacidad|Politique de confidentialité|Política de privacidade|隐私政策|개인정보 처리방침
+Terms of use|Términos de uso|Conditions d’utilisation|Termos de uso|使用条款|이용 약관
 No meetings scheduled yet.|Aún no hay reuniones programadas.|Aucune réunion prévue.|Nenhuma reunião agendada.|暂无安排的会议。|예정된 모임이 없습니다.`.split("\n").map(l=>{const [en,...rest]=l.split("|");return[en,rest]}));
 const KEEP=".body>p,.body b,.head b,.quote,.name,.who,#cname,.bio,.msg,#text,#res,.vtext,.ref,.pin p,.mark,.av,#picked,#pane .def,#theirs .card,textarea,script,style";
 const orig=new WeakMap();
@@ -1416,6 +1816,6 @@ new MutationObserver(list=>list.forEach(m=>{if(m.type=="childList")m.addedNodes.
 translateAll();
 
 async function joinLink(){const code=new URLSearchParams(location.search).get("join");if(!code||!user||!hasSmall)return;const r=await sb.rpc("join_with_code",{c:code});if(r.error)return say(r.error.message);history.replaceState(null,"",location.pathname);say("You joined with an invite link.")}
-account().then(atStart,atStart).then(checkSetup).then(feed).then(joinLink).catch(e=>say("Could not load Home: "+(e?.message||"check your internet and reload.")));
+account().then(atStart,atStart).then(restoreDraft).then(unread).then(checkSetup).then(feed).then(joinLink).catch(e=>say("Could not load Home: "+(e?.message||"check your internet and reload.")));
 })();
 </script></body></html>
